@@ -128,6 +128,6 @@ const server = http.createServer(async (request, response) => {
   response.end(fs.readFileSync(pagePath));
 });
 
-server.listen(3001, '127.0.0.1', () => {
-  process.stdout.write('PIXEL PARK server listening on http://127.0.0.1:3001\n');
+server.listen(3001, '0.0.0.0', () => {
+  process.stdout.write('PIXEL PARK server listening on http://0.0.0.0:3001\n');
 });

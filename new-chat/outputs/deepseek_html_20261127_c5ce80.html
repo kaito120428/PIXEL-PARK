@@ -89,6 +89,64 @@ body.amongus-active{overflow:hidden}
 .ventBtn:hover{border-color:#6f8fe8;background:#2c3a5c;transform:translateY(-2px)}
 .ventBtn b{color:#ffd166;margin-right:10px}
 #cameraCanvas{max-width:100%}
+
+/* Official Among Us-inspired interface polish */
+#amongusApp{background:radial-gradient(circle at 50% 65%,#17243a 0,#0a1220 65%,#060912 100%)}
+#amongusApp:before{content:'';position:absolute;inset:0;pointer-events:none;opacity:.18;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:48px 48px}
+#amongusApp #cv{z-index:1}
+#amongusApp .overlay{z-index:20}
+#amongusApp #welcome{background:linear-gradient(180deg,rgba(3,8,18,.25),rgba(3,8,18,.92)),radial-gradient(circle at 50% 20%,#243859 0,#101827 55%,#060912 100%)}
+#amongusApp #welcome .panel{position:relative;width:min(560px,94vw);overflow:hidden;border:0;border-radius:22px;background:rgba(14,21,36,.94);box-shadow:0 24px 80px #000d,0 0 0 2px #ffffff12 inset;padding:28px 30px}
+#amongusApp #welcome .panel:before{content:'';position:absolute;left:-20%;right:-20%;top:-170px;height:210px;background:linear-gradient(150deg,#4b5f85,#1a2741);clip-path:polygon(0 74%,100% 20%,100% 100%,0 100%);opacity:.45}
+#amongusApp #welcome h1{position:relative;color:#fff;font-family:'Arial Black','Segoe UI Black',sans-serif;font-size:clamp(34px,8vw,54px);font-style:italic;letter-spacing:-2px;text-shadow:5px 5px 0 #b62222,-3px -3px 0 #e8edf7,0 10px 30px #000}
+#amongusApp #welcome h1 span{display:block;margin-top:-7px;color:#d8e3f5;font-size:13px;letter-spacing:10px;text-shadow:none;font-style:normal}
+#amongusApp #welcome .sub{color:#d1dbea;font-size:13px;text-transform:uppercase;letter-spacing:1.2px}
+#amongusApp #welcome .btn,#amongusApp #welcome .btn2{position:relative;border:2px solid #fff;text-transform:uppercase;letter-spacing:1.5px;box-shadow:0 7px 0 #111826,0 12px 24px #0007}
+#amongusApp #welcome .btn{background:linear-gradient(#ff7777,#d52d2d)}
+#amongusApp #welcome .btn2{background:linear-gradient(#657698,#394762);height:52px}
+#amongusApp #welcome input[type=text]{height:52px;border:2px solid #fff;border-radius:8px;background:#10182a;box-shadow:inset 0 4px 12px #0008}
+#amongusApp .panel{border-radius:14px;background:linear-gradient(145deg,rgba(31,43,68,.98),rgba(17,24,40,.98));border:2px solid #66779b;box-shadow:0 20px 70px #000b,0 0 0 3px #101623 inset}
+#amongusExitBtn{top:10px!important;right:10px!important;z-index:260!important;border:2px solid #8392b1!important;border-radius:6px!important;background:#202b44!important;box-shadow:0 4px 0 #101521!important}
+#amongusHud{position:fixed;z-index:8;left:18px;top:16px;width:min(300px,calc(100vw - 36px));display:none;pointer-events:none}
+#amongusHud.show{display:block}
+.amongus-role{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 10px;border:2px solid #7d8dab;border-radius:7px;background:rgba(10,18,32,.9);box-shadow:0 5px 16px #0007;font-size:12px;font-weight:800}
+.amongus-role .role-dot{width:11px;height:11px;border-radius:50%;background:#61d6a8;box-shadow:0 0 10px #61d6a8}
+.amongus-role.impostor .role-dot{background:#ff5a5a;box-shadow:0 0 10px #ff5a5a}
+.amongus-progress{margin-top:8px;border:2px solid #7d8dab;border-radius:7px;overflow:hidden;background:#101827;height:28px;box-shadow:0 5px 16px #0007}
+.amongus-progress-bar{height:100%;width:0;background:linear-gradient(90deg,#ffd166,#61d6a8);transition:width .25s}
+.amongus-progress-label{position:absolute;margin-left:9px;line-height:24px;font-size:11px;font-weight:800;text-shadow:1px 2px 2px #000}
+.amongus-action-dock{position:fixed;z-index:9;right:18px;bottom:18px;display:none;gap:10px;align-items:flex-end}
+.amongus-action-dock.show{display:flex}
+.amongus-action{width:68px;height:68px;border:3px solid #a9b4c8;border-radius:50%;background:linear-gradient(#eef2f8,#9ba7b8);box-shadow:0 7px 0 #4d5869,0 12px 22px #0008;color:#151b27;display:grid;place-items:center;font-size:27px;touch-action:manipulation;transition:.08s}
+.amongus-action:active{transform:translateY(5px);box-shadow:0 2px 0 #4d5869}
+.amongus-action.kill{background:linear-gradient(#ff7474,#ba2020);border-color:#ffb3b3;color:#fff;box-shadow:0 7px 0 #741515,0 12px 22px #0008}
+.amongus-action.report{background:linear-gradient(#ffdd88,#c58c25);border-color:#fff2b6}
+.amongus-action.small{width:58px;height:58px;font-size:22px}
+.amongus-action:disabled{filter:grayscale(1);opacity:.45;pointer-events:none}
+#lobbyUI{z-index:7}
+#roomCodeBox{top:12px!important;padding:8px 16px!important;border:2px solid #8794ad!important;border-radius:6px!important;background:rgba(10,18,32,.92)!important;color:#cbd6e9!important}
+#roomCodeBox b{font-size:22px!important}
+#lobbyStartBtn{top:58px!important;border:2px solid #fff!important;border-radius:7px!important}
+#lobbyChat{bottom:18px!important;border:2px solid #8794ad!important;border-radius:8px!important;box-shadow:0 8px 20px #0007}
+#lobbyHintBar{border:2px solid #8794ad!important;border-radius:7px!important}
+#amongusApp #meeting .panel{border:3px solid #b5c1d8;background:linear-gradient(180deg,#263956,#101827)}
+#amongusApp #meetGrid{gap:10px}
+#amongusApp #meeting .card{border-radius:7px;border-width:2px;background:linear-gradient(#304665,#1a2941)}
+#amongusApp #meeting .card.selected,#amongusApp #meeting .card.voted{border-color:#ffd166;box-shadow:0 0 18px #ffd16688}
+#chatMessages,#lobbyChatMessages{border:1px solid #60718f}
+@media(max-width:700px){
+ #amongusHud{left:8px;top:8px;width:210px}
+ .amongus-role{height:32px;font-size:10px}
+ .amongus-progress{height:24px}
+ .amongus-progress-label{line-height:20px}
+ #amongusExitBtn{font-size:0!important;width:42px;height:42px;padding:0!important}
+ #amongusExitBtn:after{content:'戻る';font-size:10px}
+ .amongus-action-dock{right:8px;bottom:10px;gap:7px}
+ .amongus-action{width:58px;height:58px;font-size:22px}
+ .amongus-action.small{width:48px;height:48px;font-size:18px}
+ #lobbyChat{width:250px;left:8px;bottom:8px}
+ #lobbyHintBar{right:8px;bottom:8px;max-width:210px}
+}
 </style>
 </head>
 <body>
@@ -131,6 +189,19 @@ body.amongus-active{overflow:hidden}
 <div id="amongusApp" class="hidden">
   <button id="amongusExitBtn" onclick="closeAmongUs()">× PIXEL PARKに戻る</button>
   <canvas id="cv"></canvas>
+  <div id="amongusHud">
+    <div id="amongusRole" class="amongus-role"><span class="role-dot"></span><span id="amongusRoleText">クルーメイト</span></div>
+    <div class="amongus-progress">
+      <span id="amongusProgressLabel" class="amongus-progress-label">タスク 0%</span>
+      <div id="amongusProgressBar" class="amongus-progress-bar"></div>
+    </div>
+  </div>
+  <div id="amongusActionDock" class="amongus-action-dock">
+    <button id="amongUsReport" class="amongus-action report small" title="通報" onclick="onReport()">!</button>
+    <button id="amongUsUse" class="amongus-action small" title="使用" onclick="onUse()">E</button>
+    <button id="amongUsSabotage" class="amongus-action kill small" title="サボタージュ" onclick="openSabotageMenu()">F</button>
+    <button id="amongUsKill" class="amongus-action kill" title="キル" onclick="onKill()">×</button>
+  </div>
 
   <div id="welcome" class="overlay">
     <div class="panel">
@@ -342,6 +413,8 @@ function daifugoPass(){let g=daifugo;if(g.turn!==0)return;g.passes++;g.msg='あ�
     document.getElementById('sabotageUI').classList.add('hidden');
     document.getElementById('joinCodeInput').value='';
     document.getElementById('welcomeErr').textContent='';
+    document.getElementById('amongusHud').classList.remove('show');
+    document.getElementById('amongusActionDock').classList.remove('show');
   };
   window.closeAmongUs=function(){
     document.getElementById('amongusApp').classList.add('hidden');
@@ -350,6 +423,8 @@ function daifugoPass(){let g=daifugo;if(g.turn!==0)return;g.passes++;g.msg='あ�
     document.body.classList.remove('amongus-active');
     G=null;Lobby=null;cameraView=null;
     App.mode='closed';
+    document.getElementById('amongusHud').classList.remove('show');
+    document.getElementById('amongusActionDock').classList.remove('show');
     if(timerTicker){clearInterval(timerTicker);timerTicker=null;}
   };
 
@@ -454,6 +529,8 @@ function daifugoPass(){let g=daifugo;if(g.turn!==0)return;g.passes++;g.msg='あ�
     for(let i=0;i<settings.players;i++){const a=(i/settings.players)*Math.PI*2;players.push({id:i,name:i===0?'あなた':'CPU'+i,color:colors[i].c,colorName:colors[i].name,x:600+Math.cos(a)*180,y:420+Math.sin(a)*120,isBot:i!==0,face:1,moving:false,wander:null,wanderTimer:0});}
     Lobby={roomCode,isHost,settings,players,me:players[0],chat:[],hint:'WASDで自由に動けます。ホストは端末に近づいて E で設定変更',hintHighlight:false,time:0};
     App.mode='lobby';
+    document.getElementById('amongusHud').classList.remove('show');
+    document.getElementById('amongusActionDock').classList.remove('show');
     document.getElementById('welcome').classList.add('hidden');
     document.getElementById('lobbyUI').classList.remove('hidden');
     document.getElementById('lobbyStartBtn').style.display=isHost?'block':'none';
@@ -519,9 +596,26 @@ function daifugoPass(){let g=daifugo;if(g.turn!==0)return;g.passes++;g.msg='あ�
     G={settings:st,state:'play',time:0,graceUntil:4,players,me:players[0],bodies:[],cam:{x:0,y:0},taskUI:{open:false,task:null},emergencyLeft:st.emergency,emergencyReadyAt:24,meeting:null,meetingId:0,revealTimer:4,ended:false,msg:'',msgTimer:0,hintTimer:8,spawnPositions:spawns,
       sabotage:null,sabotageCd:0,sabotageFlash:0,shakeTime:0,shakeMag:0,ghostCompleted:0};
     App.mode='play';updateCamera();buildNav();document.getElementById('gameover').classList.add('hidden');
+    document.getElementById('amongusHud').classList.add('show');
+    document.getElementById('amongusActionDock').classList.add('show');
+    updateAmongUsHud();
   }
   function updateCamera(){const me=G.me;const vw=W/ZOOM,vh=H/ZOOM;G.cam.x=clamp(me.x-vw/2,0,Math.max(0,MAP_W-vw));G.cam.y=clamp(me.y-vh/2,0,Math.max(0,MAP_H-vh));}
   function taskProgress(){let total=0,done=0;for(const p of G.players){if(p.isImpostor)continue;total+=p.tasks.length;done+=p.tasks.filter(t=>t.done).length;}return total?done/total:0;}
+  function updateAmongUsHud(){
+    if(!G)return;
+    const me=G.me;
+    const role=document.getElementById('amongusRole');
+    const roleText=document.getElementById('amongusRoleText');
+    role.classList.toggle('impostor',me.isImpostor);
+    roleText.textContent=!me.alive?'幽霊':me.isImpostor?'インポスター':me.isEngineer?'エンジニア':'クルーメイト';
+    const progress=Math.round(taskProgress()*100);
+    document.getElementById('amongusProgressBar').style.width=progress+'%';
+    document.getElementById('amongusProgressLabel').textContent=(me.isImpostor?'タスク偽装作戦':'タスク')+' '+progress+'%';
+    document.getElementById('amongUsKill').disabled=!me.alive||!me.isImpostor||me.killCd>0||!!me.inVent||!!cameraView;
+    document.getElementById('amongUsSabotage').disabled=!me.alive||!me.isImpostor||!!me.inVent||G.sabotageCd>0||!!cameraView;
+    document.getElementById('amongUsReport').disabled=!me.alive||!!me.inVent||!!cameraView;
+  }
 
   function update(dt){
     G.time+=dt;if(G.msgTimer>0)G.msgTimer-=dt;
@@ -807,6 +901,8 @@ function daifugoPass(){let g=daifugo;if(g.turn!==0)return;g.passes++;g.msg='あ�
   // === 会議 ===
   function startMeeting(callerId,reason){
     if(G.state!=='play')return;
+    document.getElementById('amongusActionDock').classList.remove('show');
+    document.getElementById('amongusHud').classList.remove('show');
     if(G.me.inVent)exitVent();
     if(cameraView)closeCameraView();
     if(G.sabotage&&(G.sabotage.type==='reactor'||G.sabotage.type==='o2')&&!G.sabotage.fixed)return;
@@ -828,7 +924,7 @@ function daifugoPass(){let g=daifugo;if(g.turn!==0)return;g.passes++;g.msg='あ�
   function castVote(v,t){const m=G.meeting;if(!m||m.phase==='result'||m.votes[v]!==undefined)return;const voter=G.players.find(p=>p.id===v);if(!voter||!voter.alive)return;m.votes[v]=t;updateVoteDisplay();const aliveCount=G.players.filter(p=>p.alive).length;if(Object.keys(m.votes).length>=aliveCount)finishVoting();}
   function updateVoteDisplay(){const m=G.meeting;const counts={};let skip=0;for(const k in m.votes){const t=m.votes[k];if(t==='skip')skip++;else counts[t]=(counts[t]||0)+1;}document.querySelectorAll('#amongusApp #meetGrid .card').forEach(card=>{const id=+card.dataset.id;card.classList.toggle('voted',m.votes[G.me.id]===id);card.querySelector('.votecount').textContent=counts[id]?'投票 '+counts[id]:'';});const b=document.getElementById('skipVoteBtn');b.textContent=m.votes[G.me.id]==='skip'?'スキップ（投票済み）':(skip>0?'スキップ（'+skip+'票）':'スキップ（投票しない）');}
   function finishVoting(){const m=G.meeting;if(m.phase==='result')return;m.phase='result';m.timer=4.5;const counts={};let skip=0;for(const k in m.votes){const t=m.votes[k];if(t==='skip')skip++;else counts[t]=(counts[t]||0)+1;}let top=null,topN=0,tie=false;for(const id in counts){if(counts[id]>topN){topN=counts[id];top=+id;tie=false;}else if(counts[id]===topN)tie=true;}document.querySelectorAll('#amongusApp #meetGrid .card').forEach(card=>{const id=+card.dataset.id;card.querySelector('.votecount').textContent=counts[id]?counts[id]+'票':'';});const rm=document.getElementById('resultMsg');if(top===null||tie||topN<=skip){rm.innerHTML='<span style="color:#a4b8dc">誰も追放されませんでした。</span>';m.result={ejected:null};}else{const p=G.players.find(p=>p.id===top);p.alive=false;p.deathTime=G.time;G.bodies=G.bodies.filter(b=>b.id!==p.id);rm.innerHTML=p.isImpostor?`<span style="color:#ff5a5a">${escapeHtml(p.name)} は インポスター でした。</span>`:`<span style="color:#61d6a8">${escapeHtml(p.name)} は インポスター ではありませんでした。</span><br><span style="color:#a4b8dc;font-size:13px">インポスターはまだ ${G.players.filter(q=>q.alive&&q.isImpostor).length} 人残っています。</span>`;m.result={ejected:p.id};}document.getElementById('skipVoteBtn').style.display='none';document.getElementById('meetSub').textContent='';}
-  function endMeeting(){const wasEmergency=G.meeting&&G.meeting.reason==='緊急会議';G.meeting=null;document.getElementById('meeting').classList.add('hidden');G.state='play';App.mode='play';G.me.face=1;if(wasEmergency){G.emergencyReadyAt=G.time+24;for(const p of G.players){if(!p.alive)continue;const sp=G.spawnPositions[p.id];if(sp){p.x=sp.x;p.y=sp.y;p.moving=false;p.path=null;p.doingTask=false;p.taskTarget=null;p.inVent=null;p.suspect=null;}}updateCamera();flashMsg('緊急会議終了 — 全員初期位置に集合');}hideVentUI();checkWin();}
+  function endMeeting(){const wasEmergency=G.meeting&&G.meeting.reason==='緊急会議';G.meeting=null;document.getElementById('meeting').classList.add('hidden');G.state='play';App.mode='play';G.me.face=1;if(wasEmergency){G.emergencyReadyAt=G.time+24;for(const p of G.players){if(!p.alive)continue;const sp=G.spawnPositions[p.id];if(sp){p.x=sp.x;p.y=sp.y;p.moving=false;p.path=null;p.doingTask=false;p.taskTarget=null;p.inVent=null;p.suspect=null;}}updateCamera();flashMsg('緊急会議終了 — 全員初期位置に集合');}hideVentUI();document.getElementById('amongusActionDock').classList.add('show');document.getElementById('amongusHud').classList.add('show');updateAmongUsHud();checkWin();}
   function addChatMessage(player,text){const m=G.meeting;if(!m)return;if(!m.chat)m.chat=[];m.chat.push({id:player.id,name:player.name,color:player.color,text});renderChat();}
   function renderChat(){const m=G.meeting;const el=document.getElementById('chatMessages');if(!m||!el)return;el.innerHTML=(m.chat||[]).slice(-30).map(msg=>`<div class="chat-msg"><span class="sender" style="color:${msg.color}">${escapeHtml(msg.name)}:</span>${escapeHtml(msg.text)}</div>`).join('');el.scrollTop=el.scrollHeight;}
   function sendChat(){if(!G||!G.meeting||!G.me.alive)return;const input=document.getElementById('chatText');const text=input.value.trim();if(!text)return;if(text.length>100)return;addChatMessage(G.me,text);input.value='';}
@@ -1117,6 +1213,11 @@ function daifugoPass(){let g=daifugo;if(g.turn!==0)return;g.passes++;g.msg='あ�
     if(App.mode==='lobby'&&Lobby){updateLobby(dt);}
     else if(App.mode==='play'&&G){update(dt);}
     else if(App.mode==='meeting'&&G){const m=G.meeting;if(m){m.timer-=dt;if(m.phase==='discuss'&&m.timer<=0)startVotePhase();else if(m.phase==='vote'&&m.timer<=0)finishVoting();else if(m.phase==='result'&&m.timer<=0)endMeeting();updateMeetingTimerUI();}G.time+=dt*0.2;}
+    if(G&&App.mode==='play')updateAmongUsHud();
+    if(G&&(App.mode==='meeting'||App.mode==='over')){
+      document.getElementById('amongusActionDock').classList.remove('show');
+      document.getElementById('amongusHud').classList.remove('show');
+    }
     render();requestAnimationFrame(loop);
   }
   requestAnimationFrame(loop);
