@@ -10,6 +10,65 @@
 .top-tools{display:flex;align-items:center;gap:14px}.account-btn{border:1px solid #394058;background:#202538;border-radius:10px;padding:8px 12px;font-size:11px;font-weight:800}.grid2048 .tile{will-change:transform}.tile-shift{animation:tile-shift 170ms cubic-bezier(.2,.8,.2,1) both}.tile-pop{animation:tile-pop 170ms ease-out both}@keyframes tile-shift{from{transform:translate(var(--dx),var(--dy));opacity:.72}to{transform:translate(0,0);opacity:1}}@keyframes tile-pop{from{transform:scale(.65);opacity:.5}to{transform:scale(1);opacity:1}}.account-overlay{position:fixed;inset:0;background:#090b13c9;backdrop-filter:blur(9px);display:none;align-items:center;justify-content:center;padding:18px;z-index:7}.account-overlay.show{display:flex}.account-modal{width:min(560px,100%);max-height:90vh;overflow:auto;border:1px solid #333a53;background:#171b29;border-radius:20px;padding:22px;box-shadow:0 24px 90px #0009}.account-modal input{width:100%;padding:11px;border-radius:10px;background:#202538;border:1px solid #353c53;color:white;font:inherit;margin:5px 0 11px}.friend-row{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);border-radius:11px;padding:11px;margin:8px 0;gap:10px}.friend-row small{display:block;color:var(--muted);font-size:10px;line-height:1.6}.friend-row b{font-size:12px}.account-muted{color:var(--muted);font-size:11px;line-height:1.7}.account-code{color:var(--lime);font-weight:800;letter-spacing:1px}
 @media(max-width:450px){.status{display:none}.top-tools{gap:0}}
 .setting-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.setting-grid label,.setting-row{display:block;color:var(--muted);font-size:11px}.setting-grid select,.setting-grid input[type=number]{width:100%;margin-top:5px;padding:10px;background:#202538;color:white;border:1px solid #394058;border-radius:9px}.ability-list,.role-list{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.toggle{display:flex;gap:8px;align-items:center;border:1px solid var(--line);padding:9px;border-radius:9px;color:#dce1f4;font-size:11px}.poker-table{background:radial-gradient(ellipse,#236b50,#104635);border:7px solid #6b4930;border-radius:45%;padding:22px 12px;text-align:center;min-height:180px;margin:12px 0}.playing-card{display:inline-grid;place-items:center;background:#f8f5ec;color:#171923;border-radius:7px;width:44px;height:62px;margin:3px;font-size:15px;font-weight:800;box-shadow:0 2px 5px #0005}.playing-card.red{color:#d43e55}.playing-card.back{background:repeating-linear-gradient(45deg,#3b4e8e,#3b4e8e 5px,#ece7df 5px,#ece7df 8px);color:transparent}.playing-card.large{width:55px;height:76px;font-size:18px}.player-badges{display:flex;justify-content:center;flex-wrap:wrap;gap:7px;margin:10px 0}.player-badge{background:#171b29dd;border:1px solid #59617c;padding:7px 10px;border-radius:10px;font-size:11px}.hand{display:flex;justify-content:center;flex-wrap:wrap;min-height:83px}.hand button{background:transparent;border:0;padding:2px;transition:.15s}.hand button.selected{transform:translateY(-11px)}.map-wrap{position:relative;max-width:650px;margin:10px auto;background:#20293a;border:1px solid #46516b;border-radius:16px;overflow:hidden}.map-wrap canvas{width:100%;display:block;touch-action:none}.map-actions{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin:8px}.meeting-list{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.meeting-list button{border:1px solid #394058;background:#242a3c;border-radius:9px;padding:10px}.role-tag{border-radius:20px;background:#242a3c;padding:7px 12px;color:var(--lime);font-size:11px;font-weight:800}.log-box{max-height:100px;overflow:auto;background:#141827;border-radius:10px;padding:10px;color:var(--muted);font-size:11px;line-height:1.6;margin:10px 0}.record-table{display:grid;grid-template-columns:1fr 1fr;gap:5px;color:var(--muted);font-size:10px}@media(max-width:480px){.setting-grid{grid-template-columns:1fr}.poker-table{border-radius:30px;padding:15px 8px}.playing-card{width:37px;height:54px}}
+
+/* Poker - Among Us-inspired ship console */
+.poker-menu-actions{display:flex;justify-content:center;gap:10px}.poker-menu-actions button{min-height:48px;font-size:13px}
+.modal.poker-modal{width:min(980px,calc(100vw - 16px));max-height:calc(100vh - 16px);overflow:hidden;background:radial-gradient(circle at 50% 45%,#263859 0,#101827 62%,#080d18 100%);border:2px solid #7f90b0;border-radius:16px;padding:16px}
+.modal.poker-modal #content{max-height:calc(100vh - 92px);overflow-y:auto;padding:2px 4px 8px}
+.poker-shell{position:relative;color:#edf4ff}
+.poker-stage{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:0 0 12px}
+.poker-stage span{height:7px;border-radius:4px;background:#35415a;border:1px solid #52627f}
+.poker-stage span.done{background:#61d6a8;box-shadow:0 0 10px #61d6a880}
+.poker-stage span.current{background:#ffd166;box-shadow:0 0 12px #ffd16680}
+.poker-status{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;border:1px solid #7181a0;border-radius:8px;background:#111a2add;padding:9px 12px}
+.poker-status b{color:#ffd166;font-size:14px}.poker-status span{color:#cbd6eb;font-size:12px}
+.poker-ship-table{position:relative;border:3px solid #95a1b7;border-radius:34px;background:radial-gradient(ellipse at center,#31523a 0,#1e3e31 55%,#14291f 100%);box-shadow:inset 0 0 35px #07120c,0 12px 28px #0009;min-height:210px;padding:20px 18px 15px;text-align:center}
+.poker-ship-table:before{content:'POT';position:absolute;left:50%;bottom:14px;transform:translateX(-50%);border:2px solid #8795ac;border-radius:20px;background:#101827;padding:5px 10px;color:#ffd166;font-size:11px;font-weight:900;letter-spacing:1px}
+.poker-ship-table .community-label{color:#cbd9ee;font-size:11px;font-weight:800;letter-spacing:1.5px;margin-bottom:8px;text-transform:uppercase}
+.poker-ship-table .community{min-height:72px;display:flex;justify-content:center;align-items:center;gap:4px}
+.poker-ship-table .player-badges{margin:12px 0 28px}
+.poker-cpu-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:7px;margin:10px 0}
+.poker-cpu-row .player-badge{min-height:50px;background:#101827e8;border:2px solid #65779a;border-radius:9px;font-size:12px;line-height:1.55}
+.poker-cpu-row .folded{opacity:.42;text-decoration:line-through}
+.poker-card-row{display:flex;justify-content:center;flex-wrap:nowrap;min-height:86px}
+.poker-card-row.daifugo-hand{justify-content:flex-start;overflow-x:auto;overflow-y:hidden;padding:10px 6px 12px;border:1px solid #56698a;border-radius:10px;background:#0d1524;scrollbar-width:thin}
+.poker-card-row .daifugo-card.selected{transform:translateY(-14px)}
+.poker-card-row .daifugo-card.selected .playing-card{border:4px solid #ffd166;box-shadow:0 0 20px #ffd166cc,0 8px 16px #000b}
+.daifugo-field{min-height:100px;border:2px solid #8294b3;border-radius:14px;background:linear-gradient(145deg,#263d61,#18253a);display:flex;align-items:center;justify-content:center;gap:8px;overflow-x:auto;padding:10px}
+.daifugo-field .playing-card{width:64px;height:88px;font-size:22px}
+.daifugo-field.empty{color:#aebbd1;font-size:13px}
+.poker-card-row .playing-card,.poker-ship-table .playing-card{width:58px;height:82px;border:2px solid #b3bdd0;border-radius:9px;font-size:20px;margin:3px 5px;box-shadow:0 7px 14px #0008}
+.poker-card-row .playing-card.red,.poker-ship-table .playing-card.red{color:#d43e55}
+.poker-card-row .playing-card{background:linear-gradient(145deg,#fff,#dfe5ef)}
+.poker-card-row .playing-card.back,.poker-ship-table .playing-card.back{width:58px;height:82px;background:repeating-linear-gradient(45deg,#304a84,#304a84 6px,#cbd4e4 6px,#cbd4e4 10px);color:transparent}
+.poker-hand-label{text-align:center;color:#b9c7de;font-size:12px;margin:8px 0 4px;min-height:18px}.poker-hand-label b{color:#61d6a8}
+.poker-pot-row{display:flex;justify-content:space-around;margin:8px 0 6px}.poker-pot-row span{min-width:160px;border:1px solid #64749a;border-radius:8px;background:#101827;padding:8px;color:#dce6f7;text-align:center;font-size:12px}.poker-pot-row b{color:#ffd166}
+.poker-actions{display:grid;grid-template-columns:1fr 1fr 1.2fr 1.2fr;gap:8px;border-top:1px solid #53627f;padding-top:10px}
+.poker-actions button{min-height:54px;border:2px solid #8e9db7;border-radius:9px;background:#263552;color:#fff;font-size:13px;font-weight:900;box-shadow:0 5px 0 #0d1320}
+.poker-actions button:active{transform:translateY(3px);box-shadow:0 2px 0 #0d1320}
+.poker-actions .poker-fold{background:linear-gradient(#6d7382,#3e4655)}
+.poker-actions .poker-check{background:linear-gradient(#6c82a7,#415577)}
+.poker-actions .poker-call{background:linear-gradient(#61d6a8,#2c9569);color:#08150f}
+.poker-actions .poker-raise{background:linear-gradient(#ff7777,#c72d3a);border-color:#ffb1b1}
+@media(max-width:650px){
+ .modal.poker-modal{padding:10px}
+ .poker-ship-table{min-height:190px;border-radius:24px;padding:13px 8px}
+ .poker-card-row .playing-card,.poker-ship-table .playing-card{width:48px;height:68px;font-size:17px;margin:3px}
+ .poker-card-row .playing-card.back,.poker-ship-table .playing-card.back{width:48px;height:68px}
+ .poker-cpu-row{grid-template-columns:repeat(2,1fr)}
+ .poker-cpu-row .player-badge{min-height:44px;font-size:10px;padding:5px}
+ .poker-actions{grid-template-columns:repeat(2,1fr)}
+ .poker-actions button{min-height:50px}
+ .poker-pot-row span{min-width:0;width:48%}
+}
+</style>
+<style>
+#overlay.fps-overlay{padding:8px}
+.modal.fps-modal{display:flex;flex-direction:column;width:calc(100vw - 16px);height:calc(100vh - 16px);height:calc(100dvh - 16px);max-width:none;border:2px solid #7f90b0;padding:0;overflow:hidden;border-radius:10px;background:#090d18}
+.modal.fps-modal .modalhead{height:0;margin:0;overflow:hidden}
+.modal.fps-modal #title{display:none}.modal.fps-modal .close{position:absolute;right:8px;top:8px;z-index:20}
+.modal.fps-modal #content{flex:1;min-height:0;width:100%;overflow:hidden}
+.fps-frame{width:100%;height:100%;min-height:0;border:0;display:block;background:#111827}
 </style>
 
 <!-- ========== Among Us スコープCSS ========== -->
@@ -123,6 +182,10 @@ body.amongus-active{overflow:hidden}
 .amongus-action.report{background:linear-gradient(#ffdd88,#c58c25);border-color:#fff2b6}
 .amongus-action.small{width:58px;height:58px;font-size:22px}
 .amongus-action:disabled{filter:grayscale(1);opacity:.45;pointer-events:none}
+#amongusMoveStick{position:fixed;z-index:9;left:18px;bottom:22px;width:clamp(124px,24vw,164px);height:clamp(124px,24vw,164px);display:none;border:2px solid #dce6f744;border-radius:50%;background:radial-gradient(circle,#263753aa,#10192755);touch-action:none;user-select:none}
+#amongusMoveStick.show{display:block}
+#amongusMoveStick:before{content:'';position:absolute;inset:24%;border:1px solid #ffffff24;border-radius:50%;pointer-events:none}
+#amongusMoveKnob{position:absolute;left:50%;top:50%;width:62px;height:62px;border:2px solid #dce6f7bb;border-radius:50%;background:#7186aadd;box-shadow:0 4px 14px #0008;transform:translate(-50%,-50%);pointer-events:none}
 #lobbyUI{z-index:7}
 #roomCodeBox{top:12px!important;padding:8px 16px!important;border:2px solid #8794ad!important;border-radius:6px!important;background:rgba(10,18,32,.92)!important;color:#cbd6e9!important}
 #roomCodeBox b{font-size:22px!important}
@@ -144,6 +207,7 @@ body.amongus-active{overflow:hidden}
  .amongus-action-dock{right:8px;bottom:10px;gap:7px}
  .amongus-action{width:58px;height:58px;font-size:22px}
  .amongus-action.small{width:48px;height:48px;font-size:18px}
+ #amongusMoveStick{left:12px;bottom:14px}
  #lobbyChat{width:250px;left:8px;bottom:8px}
  #lobbyHintBar{right:8px;bottom:8px;max-width:210px}
 }
@@ -162,7 +226,7 @@ body.amongus-active{overflow:hidden}
   </div>
   <div class="pixel">✹</div>
 </section>
-<div class="toolbar"><h2>今日のゲーム</h2><span class="count">01 — 09</span></div>
+<div class="toolbar"><h2>今日のゲーム</h2><span class="count">01 — 11</span></div>
 <section class="games">
   <article class="card" onclick="openGame('tic')"><div class="art tic"><span class="badge">対戦 / ひとり</span><span class="glyph">◉ ×</span></div><h3>まるばつバトル</h3><p>CPUと勝負！先に3つ並べたら勝ち。</p><div class="playrow">あそぶ <span class="play">↗</span></div></article>
   <article class="card" onclick="openGame('2048')"><div class="art two"><span class="badge">パズル / ひとり</span><span class="glyph">2048</span></div><h3>2048</h3><p>同じ数字を合わせて大きくしよう。目指せ 2048 タイル！</p><div class="playrow">あそぶ <span class="play">↗</span></div></article>
@@ -170,8 +234,18 @@ body.amongus-active{overflow:hidden}
   <article class="card" onclick="openGame('four')"><div class="art tic"><span class="badge">オンライン対戦</span><span class="glyph">🔴 🟡</span></div><h3>四目ならべ</h3><p>交互にコマを落として、先に4つ並べたら勝ち。</p><div class="playrow">あそぶ <span class="play">↗</span></div></article>
   <article class="card" onclick="openGame('rps')"><div class="art two"><span class="badge">オンライン対戦</span><span class="glyph">✊ ✌</span></div><h3>じゃんけんラリー</h3><p>3本先取のオンライン勝負。連勝記録を伸ばそう。</p><div class="playrow">あそぶ <span class="play">↗</span></div></article>
   <article class="card" onclick="openGame('timer')"><div class="art refl"><span class="badge">オンライン対戦</span><span class="glyph">⏱</span></div><h3>10秒チャレンジ</h3><p>ぴったり10秒で止めよう。誤差が小さい人の勝ち。</p><div class="playrow">あそぶ <span class="play">↗</span></div></article>
-  <article class="card" onclick="openGame('poker')"><div class="art two"><span class="badge">CPU対戦 / 戦略</span><span class="glyph">♠ ♥</span></div><h3>テキサスホールデム</h3><p>手札と場札で勝負。CPU人数やチップ、難易度を選べる。</p><div class="playrow">あそぶ <span class="play">↗</span></div></article>
-  <article class="card" onclick="openGame('daifugo')"><div class="art tic"><span class="badge">CPU対戦 / ルール設定</span><span class="glyph">♣ ♦</span></div><h3>大富豪</h3><p>CPUと順位を競おう。革命や7渡しなどのルールを選べる。</p><div class="playrow">あそぶ <span class="play">↗</span></div></article>
+  <article class="card" onclick="openGame('poker')"><div class="art two"><span class="badge">CPU / オンライン対戦</span><span class="glyph">♠ ♥</span></div><h3>テキサスホールデム</h3><p>手札と場札で勝負。CPUまたは合言葉でオンライン対戦できる。</p><div class="playrow">あそぶ <span class="play">↗</span></div></article>
+  <article class="card" onclick="openGame('daifugo')"><div class="art tic"><span class="badge">最大6人 / オンライン</span><span class="glyph">♣ ♦</span></div><h3>大富豪</h3><p>最大6人のCPU対戦、または合言葉で2人対戦。</p><div class="playrow">あそぶ <span class="play">↗</span></div></article>
+  <article class="card" onclick="openFps()">
+    <div class="art refl"><span class="badge">1V1 / 合言葉対戦</span><span class="glyph">🎯</span></div>
+    <h3>1v1 FPS</h3><p>合言葉で友達と対戦。WASD・マウス操作に加えてスマホ操作も対応。</p>
+    <div class="playrow">あそぶ <span class="play">↗</span></div>
+  </article>
+  <article class="card" onclick="openAimTraining()">
+    <div class="art refl"><span class="badge">エイム練習 / 30秒</span><span class="glyph">◎</span></div>
+    <h3>エイムトレーニング</h3><p>難易度を選んで30秒間の射撃練習。頭1発、胴体3発でボットを倒そう。</p>
+    <div class="playrow">あそぶ <span class="play">↗</span></div>
+  </article>
   <article class="card" onclick="openAmongUs()">
     <div class="art refl"><span class="badge">CPU対戦 / マップ任務</span><span class="glyph">🚀</span></div>
     <h3>Among Us風ミニゲーム</h3>
@@ -202,6 +276,7 @@ body.amongus-active{overflow:hidden}
     <button id="amongUsSabotage" class="amongus-action kill small" title="サボタージュ" onclick="openSabotageMenu()">F</button>
     <button id="amongUsKill" class="amongus-action kill" title="キル" onclick="onKill()">×</button>
   </div>
+  <div id="amongusMoveStick" aria-label="移動スティック"><span id="amongusMoveKnob"></span></div>
 
   <div id="welcome" class="overlay">
     <div class="panel">
@@ -213,7 +288,7 @@ body.amongus-active{overflow:hidden}
       <button id="joinRoomBtn" class="btn2">合言葉で参加</button>
       <div id="welcomeErr" class="err"></div>
       <div class="hint">※オフラインではCPUが相手です。<br>
-      【操作】WASD移動 ／ Eタスク・CCTV・修理 ／ Qキル ／ Fサボタージュ ／ R通報 ／ Vベント<br>
+      【操作】WASD・左スティック移動 ／ Eタスク・CCTV・修理 ／ Qキル ／ Fサボタージュ ／ R通報 ／ Vベント<br>
       幽霊になってもタスクは完了できます（壁をすり抜け可）</div>
     </div>
   </div>
@@ -222,7 +297,7 @@ body.amongus-active{overflow:hidden}
     <div id="roomCodeBox">合言葉 <b id="roomCodeDisplay">------</b></div>
     <button id="lobbyStartBtn" class="btn">ゲーム開始</button>
     <div id="lobbyChat"><div id="lobbyChatMessages"></div><input type="text" id="lobbyChatInput" placeholder="チャットしてEnter..." maxlength="100"></div>
-    <div id="lobbyHintBar">WASDで自由に動けます。ホストは端末に近づいて <b>E</b> で設定変更</div>
+    <div id="lobbyHintBar">WASD・左スティックで移動。ホストは端末に近づいて <b>E</b> で設定変更</div>
   </div>
 
   <div id="lobbySettings" class="overlay hidden">
@@ -322,8 +397,20 @@ function savePersonalBest(value){if(!accountUser)return;recordPersonal('score204
 function connectFriend(code){if(!presencePeer||!presencePeer.open||friendLinks[code]||accountUser.code>=code)return;let c=presencePeer.connect('pp-'+code.toLowerCase(),{reliable:true});friendLinks[code]=c;c.on('data',m=>{if(m?.type==='activity')friendStatus[code]={...(friendStatus[code]||{}),online:true,activity:m.activity}})}
 function startPresence(){stopPresence();if(!window.Peer||!accountUser)return;presencePeer=new Peer('pp-'+accountUser.code.toLowerCase());presencePeer.on('open',()=>{accountUser.friends.forEach(f=>connectFriend(f.code))})}
 function stopPresence(){clearInterval(presenceRetry);presenceRetry=null;if(presencePeer){try{presencePeer.destroy()}catch{}}presencePeer=null;friendLinks={};friendStatus={};myActivity=null}
-function openGame(g){overlay.classList.add('show');if(g==='tic')ticStart();if(g==='2048')game2048();if(g==='reaction')gameReaction();if(['four','rps','timer'].includes(g))onlineGameSetup(g);if(['poker','daifugo'].includes(g))openCpuSettings(g)}
-function closeGame(){overlay.classList.remove('show');clearTimeout(reactionTimer);if(mp){setMyActivity(null);resetPeer()}}
+function openGame(g){overlay.classList.add('show');if(g==='tic')ticStart();if(g==='2048')game2048();if(g==='reaction')gameReaction();if(['four','rps','timer'].includes(g))onlineGameSetup(g);if(['poker','daifugo'].includes(g)){title.textContent=g==='poker'?'テキサスホールデム':'大富豪';content.innerHTML=`<p class="sub">対戦方法を選んでね。</p><div class="poker-menu-actions"><button class="action" onclick="openCpuSettings('${g}')">CPUと対戦</button><button class="account-btn" onclick="onlineGameSetup('${g}')">オンライン対戦</button></div>`}}
+function openFpsPage(gameTitle,src){
+  overlay.classList.add('show');
+  overlay.classList.add('fps-overlay');
+  document.querySelector('.modal')?.classList.add('fps-modal');
+  title.textContent=gameTitle;
+  content.innerHTML=`<iframe class="fps-frame" src="${src}" allow="fullscreen; pointer-lock" allowfullscreen></iframe>`;
+}
+function openFps(){openFpsPage('1v1 FPS','1v1fps.html')}
+function openAimTraining(){openFpsPage('エイムトレーニング','1v1fps.html?mode=aim')}
+addEventListener('message',event=>{
+  if(event.data?.type==='closeFps')closeGame();
+});
+function closeGame(){overlay.classList.remove('show','fps-overlay');document.querySelector('.modal')?.classList.remove('poker-modal','fps-modal');clearTimeout(reactionTimer);if(mp){setMyActivity(null);resetPeer()}}
 let mp=null;
 function resetPeer(){clearInterval(timerTicker);timerTicker=null;if(mp){clearTimeout(mp.nextRoundTimer);setMyActivity(null);if(mp.peer){try{mp.peer.destroy()}catch{}}}mp=null}
 function ticStart(){resetPeer();title.textContent='まるばつバトル';board=Array(9).fill('');turn=true;locked=false;ticMenu()}
@@ -331,7 +418,7 @@ function ticCPU(){resetPeer();title.textContent='まるばつバトル';board=Ar
 function ticDraw(msg){content.innerHTML='<p class="sub">あなたは ◉。CPUの × と対戦しよう。</p><div class="board">'+board.map((v,i)=>`<button class="cell" onclick="ticMove(${i})" ${v||locked?'disabled':''}>${v}</button>`).join('')+'</div><div class="gamefoot"><span>'+msg+'</span><button class="action" onclick="ticCPU()">もう一度</button></div>'}
 function ticMenu(){content.innerHTML='<p class="sub">遊び方を選んでね。</p><div style="display:flex;gap:9px;flex-wrap:wrap"><button class="action" onclick="ticCPU()">CPUと対戦</button><button class="action" onclick="ticOnlineSetup()">合言葉でオンライン対戦</button></div>'}
 function ticOnlineSetup(){onlineGameSetup('tic')}
-const ONLINE_GAME_NAMES={tic:'まるばつバトル',four:'四目ならべ',rps:'じゃんけんラリー',timer:'10秒チャレンジ'};
+const ONLINE_GAME_NAMES={tic:'まるばつバトル',four:'四目ならべ',rps:'じゃんけんラリー',timer:'10秒チャレンジ',poker:'テキサスホールデム',daifugo:'大富豪'};
 function onlineGameSetup(game){resetPeer();title.textContent=ONLINE_GAME_NAMES[game];content.innerHTML=`<p class="sub">2人で同じ合言葉を入力してね。</p><input id="roomkey" maxlength="24" placeholder="合言葉（6〜24文字）" style="width:100%;padding:12px;border-radius:10px;background:#202538;border:1px solid #353c53;color:white;font:inherit;margin-bottom:10px"><div style="display:flex;gap:9px"><button class="action" onclick="startOnline('host','${game}')">部屋を作る</button><button class="action" onclick="startOnline('guest','${game}')">部屋に入る</button></div><div class="toast" id="mpmsg"></div>`}
 function roomId(key,game='tic'){let h=2166136261;const source=game+'|'+key;for(let i=0;i<source.length;i++){h^=source.charCodeAt(i);h=Math.imul(h,16777619)}return 'pixelpark-'+(h>>>0).toString(36)}
 function startOnline(role,game='tic'){let key=(document.getElementById('roomkey')?.value||'').trim().toLowerCase();if(key.length<6){document.getElementById('mpmsg').textContent='合言葉を6文字以上で入力してね。';return}if(!window.Peer){document.getElementById('mpmsg').textContent='接続ライブラリを読み込めません。';return}resetPeer();board=Array(9).fill('');turn=true;locked=true;mp={role,game,mark:role==='host'?'◉':'×',awarded:new Set(),peer:null,conn:null,ready:false,lastRestartAt:0};let id=roomId(key,game);title.textContent=ONLINE_GAME_NAMES[game];content.innerHTML=`<p class="sub" id="mpstatus">接続中…</p><div id="mpboard"></div><div class="gamefoot"><span id="mpmsg">${role==='host'?'友だちが入るのを待っています':'部屋を探しています'}</span><button class="action" onclick="onlineGameSetup('${game}')">戻る</button></div>`;const status=t=>{let e=document.getElementById('mpstatus');if(e)e.textContent=t};const show=t=>{let e=document.getElementById('mpmsg');if(e)e.textContent=t};const render=t=>{if(mp?.game!=='tic'){renderOnlineGame(t);return}let e=document.getElementById('mpboard');if(!e)return;e.innerHTML='<div class="board">'+board.map((v,i)=>`<button class="cell" onclick="ticMove(${i})" ${v||locked||!mp?.ready||turn!==(mp.mark==='◉')?'disabled':''}>${v}</button>`).join('')+'</div>';show(t)};mp.render=render;
@@ -352,18 +439,19 @@ function move2048(dir){let old=grid.join(),gain=0,origins={};for(let n=0;n<4;n++
 window.addEventListener('keydown',e=>{if(!overlay.classList.contains('show'))return;let m={ArrowLeft:'left',a:'left',ArrowRight:'right',d:'right',ArrowUp:'up',w:'up',ArrowDown:'down',s:'down'};if(m[e.key]){e.preventDefault();move2048(m[e.key])}if(e.key==='Escape')closeGame()});let touchX=0,touchY=0;document.addEventListener('touchstart',e=>{if(e.target.closest('#g2048')){touchX=e.touches[0].clientX;touchY=e.touches[0].clientY}},{passive:true});document.addEventListener('touchend',e=>{if(!document.getElementById('g2048'))return;let dx=e.changedTouches[0].clientX-touchX,dy=e.changedTouches[0].clientY-touchY;if(Math.max(Math.abs(dx),Math.abs(dy))>25)move2048(Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up'))},{passive:true});
 function gameReaction(){title.textContent='反射神経テスト';reactionState='idle';content.innerHTML='<p class="sub">緑に変わった瞬間にタップ！赤の間は待ってね。</p><div class="reaction" id="reaction" onclick="reactionClick()"><div><h3>スタート</h3><p>タップしてチャレンジ</p></div></div><p class="hint best" id="rbest">ベスト記録：<strong>—</strong></p><div class="toast" id="rtoast"></div>'}
 function reactionClick(){const el=document.getElementById('reaction');if(!el)return;if(reactionState==='idle'||reactionState==='done'){reactionState='wait';el.className='reaction wait';el.innerHTML='<div><h3>待って…</h3><p>緑になったらすぐタップ</p></div>';reactionTimer=setTimeout(()=>{if(reactionState!=='wait')return;reactionState='go';started=performance.now();el.className='reaction go';el.innerHTML='<div><h3>今！</h3><p>タップ！</p></div>'},1000+Math.random()*2500)}else if(reactionState==='wait'){clearTimeout(reactionTimer);reactionState='idle';el.className='reaction';el.innerHTML='<div><h3>早すぎ！</h3><p>もう一度タップして挑戦</p></div>'}else if(reactionState==='go'){let ms=Math.round(performance.now()-started);reactionState='done';el.className='reaction';el.innerHTML=`<div><h3>${ms} ms</h3><p>タップしてもう一度</p></div>`;let old=Number(localStorage.getItem('ppReactBest')||0);if(!old||ms<old){localStorage.setItem('ppReactBest',ms);document.getElementById('rtoast').textContent='新記録！ ⚡'}recordPersonal('reactMs',ms,'min');document.getElementById('rbest').innerHTML=`ベスト記録：<strong>${Math.min(ms,old||ms)} ms</strong>`}}
-function initOnlineState(){mp.pending=false;mp.awarded=new Set();if(mp.game==='four'){mp.mark='🔴';mp.state={board:Array(42).fill(''),turn:'host',round:1,locked:false,winner:null}}else if(mp.game==='rps'){mp.state={phase:'pick',round:1,match:1,picks:[null,null],score:{host:0,guest:0},streak:{host:0,guest:0},lastWinner:null}}else{mp.state={phase:'ready',round:1,startAt:0,results:{host:null,guest:null},winner:null}}sendOnlineGameState()}
+function initOnlineState(){mp.pending=false;mp.awarded=new Set();if(mp.game==='four'){mp.mark='🔴';mp.state={board:Array(42).fill(''),turn:'host',round:1,locked:false,winner:null}}else if(mp.game==='rps'){mp.state={phase:'pick',round:1,match:1,picks:[null,null],score:{host:0,guest:0},streak:{host:0,guest:0},lastWinner:null}}else if(mp.game==='poker'){let deck=pokerDeck();mp.state={phase:'preflop',players:[{name:'ホスト',chips:300,hand:[deck.pop(),deck.pop()],committed:5,fold:false},{name:'ゲスト',chips:300,hand:[deck.pop(),deck.pop()],committed:5,fold:false}],deck,board:[],pot:10,turn:'host',winner:null,msg:'プリフロップ'};mp.state.players.forEach(p=>p.chips-=5)}else if(mp.game==='daifugo'){let deck=[];for(let s=0;s<4;s++)for(let r=3;r<=15;r++)deck.push({s,r});deck.sort(()=>Math.random()-.5);let hands=[[],[]];deck.forEach((c,i)=>hands[i%2].push(c));hands.forEach(h=>h.sort((a,b)=>a.r-b.r));mp.state={hands,turn:'host',last:null,pass:0,stage:'play',msg:'カードを選んで出そう',rank:[],rev:false}}else{mp.state={phase:'ready',round:1,startAt:0,results:{host:null,guest:null},winner:null}}sendOnlineGameState()}
 function sendOnlineGameState(){if(!mp)return;const packet={type:'gameState',game:mp.game,state:mp.state,hostMark:mp.mark};if(mp.conn?.open)mp.conn.send(packet);applyOnlineGameState(packet)}
 function applyOnlineGameState(packet){if(!mp||packet.game!==mp.game)return;mp.pending=false;mp.state=packet.state;if(mp.game==='four')mp.mark=mp.role==='host'?packet.hostMark:(packet.hostMark==='🔴'?'🟡':'🔴');mp.render('対戦中')}
 function fourWinner(cells){const dirs=[[0,1],[1,0],[1,1],[1,-1]];for(let r=0;r<6;r++)for(let c=0;c<7;c++){const mark=cells[r*7+c];if(!mark)continue;for(const [dr,dc] of dirs){let ok=true;for(let k=1;k<4;k++){const rr=r+dr*k,cc=c+dc*k;if(rr<0||rr>=6||cc<0||cc>=7||cells[rr*7+cc]!==mark){ok=false;break}}if(ok)return mark}}return null}
 function rpsScore(hostPick,guestPick){if(hostPick===guestPick)return 'draw';return (hostPick-guestPick+3)%3===1?'host':'guest'}
-function hostOnlineAction(actor,action){if(!mp?.state)return;const s=mp.state;if(action.kind==='restart'){restartOnlineGame();return}if(mp.game==='four'&&action.kind==='drop'&&!s.locked&&s.turn===actor&&Number.isInteger(action.col)&&action.col>=0&&action.col<7){let index=-1;for(let row=5;row>=0;row--)if(!s.board[row*7+action.col]){index=row*7+action.col;break}if(index<0)return;const mark=actor==='host'?mp.mark:(mp.mark==='🔴'?'🟡':'🔴');s.board[index]=mark;const winnerMark=fourWinner(s.board);if(winnerMark){s.winner=winnerMark===mp.mark?'host':'guest';s.locked=true}else if(s.board.slice(0,7).every(Boolean)){s.winner='draw';s.locked=true}else s.turn=actor==='host'?'guest':'host';sendOnlineGameState();return}if(mp.game==='rps'&&action.kind==='pick'&&s.phase==='pick'&&[0,1,2].includes(action.value)&&s.picks[actor==='host'?0:1]==null){s.picks[actor==='host'?0:1]=action.value;if(s.picks[0]!=null&&s.picks[1]!=null){s.lastWinner=rpsScore(s.picks[0],s.picks[1]);s.phase='result';if(s.lastWinner!=='draw'){s.score[s.lastWinner]++;s.streak[s.lastWinner]++;s.streak[s.lastWinner==='host'?'guest':'host']=0}else{s.streak.host=0;s.streak.guest=0}}sendOnlineGameState();if(s.phase==='result'){clearTimeout(mp.nextRoundTimer);mp.nextRoundTimer=setTimeout(()=>{if(!mp||mp.game!=='rps'||mp.state.phase!=='result')return;if(mp.state.score.host>=3||mp.state.score.guest>=3)mp.state.phase='done';else{mp.state.round++;mp.state.picks=[null,null];mp.state.lastWinner=null;mp.state.phase='pick'}sendOnlineGameState()},1700)}return}if(mp.game==='timer'&&action.kind==='start'&&['ready','result'].includes(s.phase)){if(s.phase==='result')s.round++;s.results={host:null,guest:null};s.winner=null;s.phase='run';s.startAt=Date.now()+1200;sendOnlineGameState();return}if(mp.game==='timer'&&action.kind==='stop'&&s.phase==='run'&&s.results[actor]==null){s.results[actor]=Math.max(0,Number(action.diff)||0);if(s.results[actor==='host'?'guest':'host']!=null){s.phase='result';s.winner=s.results.host===s.results.guest?'draw':s.results.host<s.results.guest?'host':'guest'}sendOnlineGameState()}}
+function hostOnlineAction(actor,action){if(!mp?.state)return;const s=mp.state;if(action.kind==='restart'){restartOnlineGame();return}if(mp.game==='four'&&action.kind==='drop'&&!s.locked&&s.turn===actor&&Number.isInteger(action.col)&&action.col>=0&&action.col<7){let index=-1;for(let row=5;row>=0;row--)if(!s.board[row*7+action.col]){index=row*7+action.col;break}if(index<0)return;const mark=actor==='host'?mp.mark:(mp.mark==='🔴'?'🟡':'🔴');s.board[index]=mark;const winnerMark=fourWinner(s.board);if(winnerMark){s.winner=winnerMark===mp.mark?'host':'guest';s.locked=true}else if(s.board.slice(0,7).every(Boolean)){s.winner='draw';s.locked=true}else s.turn=actor==='host'?'guest':'host';sendOnlineGameState();return}if(mp.game==='rps'&&action.kind==='pick'&&s.phase==='pick'&&[0,1,2].includes(action.value)&&s.picks[actor==='host'?0:1]==null){s.picks[actor==='host'?0:1]=action.value;if(s.picks[0]!=null&&s.picks[1]!=null){s.lastWinner=rpsScore(s.picks[0],s.picks[1]);s.phase='result';if(s.lastWinner!=='draw'){s.score[s.lastWinner]++;s.streak[s.lastWinner]++;s.streak[s.lastWinner==='host'?'guest':'host']=0}else{s.streak.host=0;s.streak.guest=0}}sendOnlineGameState();if(s.phase==='result'){clearTimeout(mp.nextRoundTimer);mp.nextRoundTimer=setTimeout(()=>{if(!mp||mp.game!=='rps'||mp.state.phase!=='result')return;if(mp.state.score.host>=3||mp.state.score.guest>=3)mp.state.phase='done';else{mp.state.round++;mp.state.picks=[null,null];mp.state.lastWinner=null;mp.state.phase='pick'}sendOnlineGameState()},1700)}return}if(mp.game==='poker'&&s.turn===actor&&['fold','check','call','raise'].includes(action.kind)){const i=actor==='host'?0:1,p=s.players[i];if(action.kind==='fold')p.fold=true;else{const amount=action.kind==='raise'?20:(action.kind==='call'?10:0);p.chips-=amount;p.committed+=amount;s.pot+=amount;p.lastAction=action.kind==='raise'?'レイズ':action.kind==='call'?'コール':'チェック'}if(s.players.filter(p=>!p.fold).length===1){const winner=s.players.find(p=>!p.fold);winner.chips+=s.pot;s.winner=winner===s.players[0]?'host':'guest';s.phase='showdown';s.pot=0}else if(s.phase==='river'){const alive=s.players.filter(p=>!p.fold);alive.sort((a,b)=>comparePoker(pokerScore([...b.hand,...s.board]),pokerScore([...a.hand,...s.board])));const winner=alive[0];winner.chips+=s.pot;s.winner=winner===s.players[0]?'host':'guest';s.phase='showdown';s.pot=0}else{const stages={preflop:'flop',flop:'turn',turn:'river'};if(stages[s.phase]){s.phase=stages[s.phase];s.board=s.deck.slice(0,s.phase==='flop'?3:s.phase==='turn'?4:5);}s.turn=actor==='host'?'guest':'host'}sendOnlineGameState();return}if(mp.game==='daifugo'&&s.turn===actor&&s.stage==='play'){const i=actor==='host'?0:1,hand=s.hands[i];if(action.kind==='pass'){s.pass++;s.msg=(actor==='host'?'ホスト':'ゲスト')+'はパス';if(s.pass>=2){s.last=null;s.pass=0;s.msg='場が流れました'} }else if(action.kind==='play'&&Array.isArray(action.cards)){const cards=action.cards.map(j=>hand[j]).filter(Boolean);const strength=c=>c.r===16?16:(s.rev?18-c.r:c.r);if(cards.length&&cards.every(c=>c.r===cards[0].r)&&(!s.last||(cards.length===s.last.n&&strength(cards[0])>s.last.v))){action.cards.sort((a,b)=>b-a);for(const j of action.cards)hand.splice(j,1);s.last={n:cards.length,v:strength(cards[0]),cards:[...cards]};if(cards.length===4){s.rev=!s.rev;s.last.v=strength(cards[0]);s.msg=(actor==='host'?'ホスト':'ゲスト')+'が '+cards.length+'枚出しました — 革命！'}else{s.msg=(actor==='host'?'ホスト':'ゲスト')+'が '+cards.length+'枚出しました'}s.pass=0;if(!hand.length){s.rank.push(actor);if(s.rank.length===2)s.stage='done'}}s.turn=actor==='host'?'guest':'host';sendOnlineGameState();return}if(mp.game==='timer'&&action.kind==='start'&&['ready','result'].includes(s.phase)){if(s.phase==='result')s.round++;s.results={host:null,guest:null};s.winner=null;s.phase='run';s.startAt=Date.now()+1200;sendOnlineGameState();return}if(mp.game==='timer'&&action.kind==='stop'&&s.phase==='run'&&s.results[actor]==null){s.results[actor]=Math.max(0,Number(action.diff)||0);if(s.results[actor==='host'?'guest':'host']!=null){s.phase='result';s.winner=s.results.host===s.results.guest?'draw':s.results.host<s.results.guest?'host':'guest'}sendOnlineGameState()}}
 function handleOnlineMessage(message){if(message?.type==='gameState'&&mp.role==='guest')return applyOnlineGameState(message);if(mp.role==='host'&&message?.type==='gameAction')hostOnlineAction('guest',message.action||{})}
 function submitOnlineAction(action){if(!mp?.ready||mp.pending)return;if(mp.role==='host'){hostOnlineAction('host',action);return}mp.pending=true;mp.conn.send({type:'gameAction',action})}
-function restartOnlineGame(){if(!mp||mp.role!=='host'||!mp.ready||Date.now()-mp.lastRestartAt<1000)return;mp.lastRestartAt=Date.now();clearTimeout(mp.nextRoundTimer);mp.pending=false;if(mp.game==='four'){mp.mark=mp.mark==='🔴'?'🟡':'🔴';mp.state={...mp.state,board:Array(42).fill(''),turn:'host',round:mp.state.round+1,locked:false,winner:null}}else if(mp.game==='rps'){mp.state={phase:'pick',round:1,match:mp.state.match+1,picks:[null,null],score:{host:0,guest:0},streak:{host:0,guest:0},lastWinner:null}}else mp.state={phase:'ready',round:mp.state.round+1,startAt:0,results:{host:null,guest:null},winner:null};sendOnlineGameState()}
+function restartOnlineGame(){if(!mp||mp.role!=='host'||!mp.ready||Date.now()-mp.lastRestartAt<1000)return;mp.lastRestartAt=Date.now();clearTimeout(mp.nextRoundTimer);mp.pending=false;if(mp.game==='four'){mp.mark=mp.mark==='🔴'?'🟡':'🔴';mp.state={...mp.state,board:Array(42).fill(''),turn:'host',round:mp.state.round+1,locked:false,winner:null}}else if(mp.game==='rps'){mp.state={phase:'pick',round:1,match:mp.state.match+1,picks:[null,null],score:{host:0,guest:0},streak:{host:0,guest:0},lastWinner:null}}else if(mp.game==='poker'||mp.game==='daifugo'){initOnlineState();return}else mp.state={phase:'ready',round:mp.state.round+1,startAt:0,results:{host:null,guest:null},winner:null};sendOnlineGameState()}
 function onlineRestart(){if(!mp?.ready)return;if(mp.game==='tic'){mpRestart();return}if(mp.role==='host')restartOnlineGame();else{mp.pending=true;mp.conn.send({type:'gameAction',action:{kind:'restart'}})}}
 function updateTimerReadout(){const node=document.getElementById('timerReadout');if(!node||!mp?.state||mp.state.phase!=='run')return;node.textContent=Math.max(0,10-(performance.now()-mp.localTimerStart)/1000).toFixed(2)}
-function renderOnlineGame(message=''){const e=document.getElementById('mpboard');if(!e)return;const s=mp?.state;if(!s){e.innerHTML='<p class="sub">'+escapeText(message||'相手の参加を待っています…')+'</p>';return}let body='';if(mp.game==='four'){body=`<p class="sub">あなたは ${mp.mark}。ラウンド ${s.round}</p><div class="four-grid">${s.board.map((v,i)=>`<button class="four-cell" onclick="submitOnlineAction({kind:'drop',col:${i%7}})" ${s.locked||mp.pending||s.turn!==mp.role||s.board[i%7]?'disabled':''}>${v||''}</button>`).join('')}</div>`}else if(mp.game==='rps'){const pickNames=['✊','✋','✌️'];let own=s.picks[mp.role==='host'?0:1];body=`<p class="sub">3本先取！ ${s.score.host} — ${s.score.guest}</p><div class="rps-buttons">${pickNames.map((icon,i)=>`<button onclick="submitOnlineAction({kind:'pick',value:${i}})" ${(s.phase!=='pick'||own!=null||mp.pending)?'disabled':''}>${icon}</button>`).join('')}</div>`}else{let own=s.results[mp.role];body=`<p class="sub">10秒ぴったり！</p><div class="timer-card"><strong id="timerReadout">${s.phase==='run'?'10.00':'10.00'}</strong></div><button class="action" onclick="submitOnlineAction({kind:'${s.phase==='run'?'stop':'start'}'${s.phase==='run'?',diff:Math.round(Math.abs(performance.now()-mp.localTimerStart-10000))':''}})" ${mp.pending||(s.phase==='run'&&own!=null)||s.phase==='done'?'disabled':''}>${s.phase==='run'?'ストップ':s.phase==='result'?'次のラウンド':'スタート'}</button>`}e.innerHTML=body;const status=document.getElementById('mpmsg');if(status)status.textContent=message;updateTimerReadout()}
+function selectOnlineDaifugoCard(j){if(!mp)return;mp.selected=mp.selected||[];mp.selected=mp.selected.includes(j)?mp.selected.filter(x=>x!==j):mp.selected.concat(j);mp.render('選択中')}
+function renderOnlineGame(message=''){const e=document.getElementById('mpboard');if(!e)return;const s=mp?.state;if(!s){e.innerHTML='<p class="sub">'+escapeText(message||'相手の参加を待っています…')+'</p>';return}let body='';if(mp.game==='four'){body=`<p class="sub">あなたは ${mp.mark}。ラウンド ${s.round}</p><div class="four-grid">${s.board.map((v,i)=>`<button class="four-cell" onclick="submitOnlineAction({kind:'drop',col:${i%7}})" ${s.locked||mp.pending||s.turn!==mp.role||s.board[i%7]?'disabled':''}>${v||''}</button>`).join('')}</div>`}else if(mp.game==='rps'){body=`<p class="sub">3本先取！ ${s.score.host} — ${s.score.guest}</p><div class="rps-buttons">${['✊','✋','✌️'].map((icon,i)=>`<button onclick="submitOnlineAction({kind:'pick',value:${i}})" ${s.phase!=='pick'||s.picks[mp.role==='host'?0:1]!=null||mp.pending?'disabled':''}>${icon}</button>`).join('')}</div>`}else if(mp.game==='poker'){const own=s.players[mp.role==='host'?0:1],opp=s.players[mp.role==='host'?1:0];body=`<div class="poker-status"><b>${s.phase==='showdown'?'ショーダウン':s.phase==='preflop'?'プリフロップ':s.phase==='flop'?'フロップ':s.phase==='turn'?'ターン':'リバー'}</b><span>${s.turn===mp.role?'あなたの番':'相手が考え中'}　ポット ${s.pot} 🪙</span></div><div class="poker-cpu-row"><div class="player-badge ${opp.fold?'folded':''}"><b>${opp.name}</b><br>残り ${opp.chips} 🪙　賭け ${opp.committed||0} 🪙<br>${opp.fold?'フォールド':opp.lastAction||'行動待ち'}</div></div><div class="poker-ship-table"><div class="community-label">コミュニティカード</div><div class="community">${s.board.map(c=>`<span class="playing-card ${c.s===1||c.s===2?'red':''}">${cardText(c)}</span>`).join('')}${Array.from({length:5-s.board.length},()=>'<span class="playing-card back">裏</span>').join('')}</div></div><div class="poker-hand-label">あなた　残り <b>${own.chips} 🪙</b>　賭け <b>${own.committed||0} 🪙</b></div><div class="poker-card-row">${own.hand.map(c=>`<span class="playing-card large ${c.s===1||c.s===2?'red':''}">${cardText(c)}</span>`).join('')}</div><div class="poker-actions">${s.phase==='showdown'?`<button class="poker-call" onclick="submitOnlineAction({kind:'restart'})">次のハンド</button>`:`<button class="poker-fold" onclick="submitOnlineAction({kind:'fold'})" ${s.turn!==mp.role||mp.pending?'disabled':''}>フォールド</button><button class="poker-check" onclick="submitOnlineAction({kind:'check'})" ${s.turn!==mp.role||mp.pending?'disabled':''}>チェック</button><button class="poker-call" onclick="submitOnlineAction({kind:'call'})" ${s.turn!==mp.role||mp.pending?'disabled':''}>コール 10</button><button class="poker-raise" onclick="submitOnlineAction({kind:'raise'})" ${s.turn!==mp.role||mp.pending?'disabled':''}>レイズ 20</button>`}</div>`}else if(mp.game==='daifugo'){const i=mp.role==='host'?0:1,own=s.hands[i],opp=s.hands[i===0?1:0];mp.selected=mp.selected||[];const lastText=s.last?'枚数 '+s.last.n+' / 強さ '+s.last.v:'場は流れています';let cardButtons='';for(let j=0;j<own.length;j++){const c=own[j];const selected=mp.selected.includes(j)?'selected':'';const red=c.s===1||c.s===2?'red':'';const disabled=(s.turn!==mp.role||s.stage==='done')?' disabled':'';cardButtons+='<button class="daifugo-card '+selected+'" style="position:relative;background:transparent;border:0;padding:0 2px" onclick="selectOnlineDaifugoCard('+j+')"'+disabled+'><span class="playing-card large '+red+'">'+daifugoCardText(c)+'</span>'+ (selected?'<span style="position:absolute;left:50%;bottom:-14px;transform:translateX(-50%);color:#171923;background:#ffd166;border-radius:10px;padding:2px 7px;font-size:10px;font-weight:900">選択中</span>':'')+'</button>'}const fieldCards=s.last&&s.last.cards&&s.last.cards.length?s.last.cards.map(c=>'<span class="playing-card '+(c.s===1||c.s===2?'red':'')+'">'+daifugoCardText(c)+'</span>').join(''):'場は流れています';const selectedNames=mp.selected.map(j=>own[j]?daifugoCardText(own[j]):'').filter(Boolean).join(' + ')||'なし';body='<div class="poker-status"><b>'+ (s.stage==='done'?'終了':'大富豪対戦 '+(s.rev?'・革命中':''))+'</b><span>'+ (s.turn===mp.role?'あなたの番':'相手の番')+'　場：'+(s.last?s.last.n+'枚':'なし')+'</span></div><div class="poker-cpu-row"><div class="player-badge"><b>'+ (i===0?'ゲスト':'ホスト')+'</b><br>残りのカード：'+opp.length+'枚</div></div><div class="poker-ship-table"><div class="community-label">場札</div><div class="daifugo-field '+(s.last?'':' empty')+'">'+fieldCards+(s.last?' <span class="player-badge">強さ '+s.last.v+'</span>':'')+'</div></div><div class="poker-hand-label">'+s.msg+'　選択中：<b>'+selectedNames+'</b></div><div class="poker-card-row daifugo-hand">'+cardButtons+'</div><div class="poker-actions">'+(s.stage==='done'?'<button class="poker-call" onclick="submitOnlineAction({kind:\'restart\'})">もう一度</button>':'<button class="poker-fold" onclick="submitOnlineAction({kind:\'pass\'})" '+(s.turn!==mp.role||mp.pending?'disabled':'')+'>パス</button><button class="poker-call" onclick="submitOnlineAction({kind:\'play\',cards:[...mp.selected]})" '+(s.turn!==mp.role||mp.pending||!mp.selected.length?'disabled':'')+'>カードを出す</button>')+'</div>'}else{body=`<p class="sub">10秒ぴったり！</p><div class="timer-card"><strong id="timerReadout">${s.phase==='run'?'10.00':'10.00'}</strong></div><button class="action" onclick="submitOnlineAction({kind:'${s.phase==='run'?'stop':'start'}'${s.phase==='run'?',diff:Math.round(Math.abs(performance.now()-mp.localTimerStart-10000))':''}})" ${mp.pending||(s.phase==='run'&&s.results[mp.role]!=null)||s.phase==='done'?'disabled':''}>${s.phase==='run'?'ストップ':s.phase==='result'?'次のラウンド':'スタート'}</button>`}e.innerHTML=body;const status=document.getElementById('mpmsg');if(status)status.textContent=message;updateTimerReadout()}
 const NG_NAMES={four:'四目ならべ',rps:'じゃんけんラリー',timer:'10秒チャレンジ',poker:'テキサスホールデム',daifugo:'大富豪'};
 const ngSuit=['♠','♥','♦','♣'],ngRank=['','A','2','3','4','5','6','7','8','9','10','J','Q','K'];
 let pokerCpu=null,daifugo=null;
@@ -372,11 +460,12 @@ function cfgShell(game,body,submit){title.textContent=NG_NAMES[game]||'ゲーム
 function selectField(id,label,options){return `<label>${label}<select id="${id}">${options.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('')}</select></label>`}
 function toggleField(id,label,on=false){return `<label class="toggle"><input id="${id}" type="checkbox" ${on?'checked':''}>${label}</label>`}
 function openCpuSettings(game){if(game==='poker')return pokerSettings();if(game==='daifugo')return daifugoSettings()}
-function pokerSettings(){cfgShell('poker',`<div class="setting-grid">${selectField('pCount','CPU人数',[['1','1人'],['2','2人'],['3','3人'],['4','4人'],['5','5人']])}${selectField('pDiff','CPUの強さ',[['easy','気まぐれ'],['normal','標準'],['hard','慎重']])}${selectField('pStack','持ち点',[['100','100'],['300','300'],['500','500']])}${selectField('pRaise','ベット額',[['10','10'],['25','25'],['50','50']])}</div>`,'startPoker()')}
+function pokerSettings(){cfgShell('poker',`<div class="setting-grid">${selectField('pCount','CPU人数',[['1','1人'],['2','2人'],['3','3人'],['4','4人'],['5','5人']])}${selectField('pDiff','CPUの強さ',[['easy','気まぐれ'],['normal','標準'],['hard','慎重']])}${selectField('pStack','持ち点',[['100','100'],['300','300'],['500','500']])}${selectField('pRaise','ベット額',[['10','10'],['25','25'],['50','50']])}</div><p class="hint">プリフロップ・フロップ・ターン・リバーの4ラウンド。ブラフやレイズでポットを奪おう。</p>`,'startPoker()')}
 function cardText(c){return `${ngRank[c.r]}${ngSuit[c.s]}`}
 function pokerDeck(){let a=[];for(let s=0;s<4;s++)for(let r=1;r<=13;r++)a.push({s,r});for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function startPoker(){let count=Number($id('pCount').value);pokerCpu={players:[{name:'あなた',chips:Number($id('pStack').value),hand:[],fold:false},...Array.from({length:count},(_,i)=>({name:`CPU${i+1}`,chips:Number($id('pStack').value),hand:[],fold:false}))],diff:$id('pDiff').value,bet:Number($id('pRaise').value),stage:'deal',msg:'カードを配りました。',pot:0,board:[],selected:null};pokerDeal()}
-function pokerDeal(){if(!pokerCpu)return;let d=pokerDeck();pokerCpu.board=[];pokerCpu.pot=0;pokerCpu.players.forEach(p=>{p.hand=[d.pop(),d.pop()];p.fold=false});pokerCpu.board=d.slice(0,5);pokerCpu.stage='choice';renderPoker()}
+function pokerNameScore(cards){const s=pokerScore(cards);const names=['ハイカード','ワンペア','ツーペア','スリーカード','ストレート','フラッシュ','フルハウス','フォーカード','ストレートフラッシュ'];return names[s[0]]||'ハイカード'}
+function startPoker(){let count=Number($id('pCount').value);pokerCpu={players:[{name:'あなた',chips:Number($id('pStack').value),hand:[],fold:false,committed:0},...Array.from({length:count},(_,i)=>({name:`CPU${i+1}`,chips:Number($id('pStack').value),hand:[],fold:false,committed:0}))],diff:$id('pDiff').value,bet:Number($id('pRaise').value),stage:'preflop',roundName:'プリフロップ',msg:'手札を配りました。賭けを選ぼう。',pot:0,board:[],deck:[],handNo:1,showDown:false};pokerDeal()}
+function pokerDeal(){if(!pokerCpu)return;let g=pokerCpu,d=pokerDeck();g.deck=d;g.board=[];g.pot=0;g.stage='preflop';g.roundName='プリフロップ';g.showDown=false;g.players.forEach(p=>{p.hand=[d.pop(),d.pop()];p.fold=false;p.committed=0;if(p.chips>=5){p.chips-=5;p.committed=5;g.pot+=5}});g.msg='プリフロップ：手札は配られました。';renderPoker()}
 function pokerFiveScore(cards){
  let ranks=cards.map(c=>c.r===1?14:c.r).sort((a,b)=>b-a),counts={};
  cards.forEach(c=>counts[c.r===1?14:c.r]=(counts[c.r===1?14:c.r]||0)+1);
@@ -395,20 +484,99 @@ function pokerFiveScore(cards){
  if(groups[0][0]===2){let kickers=ranks.filter(r=>r!==groups[0][1]).slice(0,3);return [1,groups[0][1],...kickers,0,0].slice(0,6)}
  return [0,...ranks.slice(0,5)].slice(0,6);
 }
-function pokerScore(cards){let best=null;for(let a=0;a<cards.length-4;a++)for(let b=a+1;b<cards.length-3;b++)for(let c=b+1;c<cards.length-2;c++)for(let d=c+1;d<cards.length-1;d++)for(let e=d+1;e<cards.length;e++){let score=pokerFiveScore([cards[a],cards[b],cards[c],cards[d],cards[e]]);if(!best||score.some((v,i)=>v!==best[i]&&(score[i]>best[i]))){best=score}}return best}
+function pokerScore(cards){let best=null;for(let a=0;a<cards.length-4;a++)for(let b=a+1;b<cards.length-3;b++)for(let c=b+1;c<cards.length-2;c++)for(let d=c+1;d<cards.length-1;d++)for(let e=d+1;e<cards.length;e++){let score=pokerFiveScore([cards[a],cards[b],cards[c],cards[d],cards[e]]);if(!best||comparePoker(score,best)>0)best=score}return best}
 function comparePoker(a,b){for(let i=0;i<a.length;i++)if(a[i]!==b[i])return a[i]-b[i];return 0}
-function pokerChoice(act){let g=pokerCpu,p=g.players[0];if(!g||g.stage!=='choice')return;if(act==='fold')p.fold=true;else{let amt=Math.min(p.chips,act==='raise'?g.bet*2:g.bet);p.chips-=amt;g.pot+=amt}g.players.slice(1).forEach(cpu=>{let odds=cpu.hand[0].r===cpu.hand[1].r?.78:.45;if(g.diff==='hard')odds+=.12;if(Math.random()>odds)cpu.fold=true;else{let amt=Math.min(cpu.chips,g.bet);cpu.chips-=amt;g.pot+=amt}});let alive=g.players.filter(x=>!x.fold),winner=alive.sort((a,b)=>comparePoker(pokerScore([...b.hand,...g.board]),pokerScore([...a.hand,...g.board])))[0];winner.chips+=g.pot;g.msg=`${p.fold?'フォールド。':'公開！'} 勝者：${winner.name}`;g.stage='result';if(winner===p)recordPersonal('pokerChips',Math.max(Number(accountUser?.records?.pokerChips||0),p.chips));renderPoker()}
-function renderPoker(){let g=pokerCpu;if(!g)return;content.innerHTML=`<p class="sub">${g.msg}</p><div class="poker-table"><div>共有カード</div>${g.board.map(c=>`<span class="playing-card ${c.s===1||c.s===2?'red':''}">${cardText(c)}</span>`).join('')}<div class="player-badges">${g.players.map(p=>`<span class="player-badge">${p.name} · ${p.chips}🪙 ${p.fold?'フォールド':''}</span>`).join('')}</div></div><p style="text-align:center">あなたの手札</p><div class="hand">${g.players[0].hand.map(c=>`<span class="playing-card large ${c.s===1||c.s===2?'red':''}">${cardText(c)}</span>`).join('')}</div><p style="text-align:center">ポット ${g.pot} 🪙</p><div class="gamefoot">${g.stage==='choice'?`<button class="account-btn" onclick="pokerChoice('fold')">フォールド</button><button class="action" onclick="pokerChoice('call')">ベット ${g.bet}</button><button class="action" onclick="pokerChoice('raise')">レイズ ${g.bet*2}</button>`:`<button class="action" onclick="pokerDeal()">次のハンド</button>`}</div>`}
-function daifugoSettings(){cfgShell('daifugo',`<div class="setting-grid">${selectField('dCount','CPU人数',[['1','1人（2人戦）'],['2','2人（3人戦）'],['3','3人（4人戦）']])}</div><div class="ability-list">${toggleField('dRevo','革命',true)}${toggleField('d8','8切り',true)}${toggleField('d7','7渡し',true)}${toggleField('d10','10捨て',true)}${toggleField('d11','11バック',true)}${toggleField('dJoker','ジョーカー',true)}</div>`,'startDaifugo()')}
+function pokerCpuStrength(cpu){
+ let visible=pokerCpu.board||[],cards=[...cpu.hand,...visible];
+ let score=cards.length>=5?pokerScore(cards):[0,...cards.map(c=>c.r===1?14:c.r).sort((a,b)=>b-a).slice(0,5)];
+ let pair=score[0]>=1?score[0]*18:0;
+ let high=Math.max(...cpu.hand.map(c=>c.r===1?14:c.r));
+ return pair+high+(cpu.hand[0].r===cpu.hand[1].r?12:0)+score[0]*10;
+}
+function pokerCpuAction(cpu){
+ let g=pokerCpu,raise=g.bet*(g.diff==='hard'?2:g.diff==='normal'?1.5:1);
+ let strength=pokerCpuStrength(cpu),chance=g.diff==='easy'?20:g.diff==='normal'?45:65;
+ if(chance+strength*(g.diff==='hard'?1.5:1)<40&&Math.random()<.35)return 'fold';
+ if(strength>90&&cpu.chips>=raise&&Math.random()<.55)return 'raise';
+ if(strength>55&&cpu.chips>=g.bet&&Math.random()<.75)return 'call';
+ return Math.random()<.55?'call':'check';
+}
+function pokerPay(p,amount){let pay=Math.min(p.chips,amount);p.chips-=pay;p.committed+=pay;pokerCpu.pot+=pay;p.lastAction=amount>=pokerCpu.bet*2?'レイズ':amount>0?'コール':'チェック';return pay}
+function pokerChoice(act){let g=pokerCpu,p=g.players[0];if(!g||g.showDown)return;if(act==='fold'){p.fold=true;p.lastAction='フォールド'}else if(act==='check'){p.lastAction='チェック';g.msg='あなたはチェック。'}else if(act==='call'){pokerPay(p,g.bet);g.msg=`あなたは ${g.bet} 🪙 コール。`}else if(act==='raise'){let amount=g.bet*2;pokerPay(p,amount);g.msg=`あなたは ${amount} 🪙 レイズ！`;}g.players.slice(1).forEach(cpu=>{if(cpu.fold||cpu.chips<=0)return;let cact=pokerCpuAction(cpu);if(cact==='fold'){cpu.fold=true;cpu.lastAction='フォールド'}else if(cact==='raise')pokerPay(cpu,g.bet*2);else if(cact==='call')pokerPay(cpu,g.bet);else cpu.lastAction='チェック'});let alive=g.players.filter(x=>!x.fold&&x.chips>=0);if(alive.length===1){pokerShowdown(true);return}pokerAdvanceStage()}
+function pokerAdvanceStage(){let g=pokerCpu;if(g.stage==='preflop'){g.stage='flop';g.roundName='フロップ';g.board=g.deck.slice(0,3)}else if(g.stage==='flop'){g.stage='turn';g.roundName='ターン';g.board=g.deck.slice(0,4)}else if(g.stage==='turn'){g.stage='river';g.roundName='リバー';g.board=g.deck.slice(0,5)}else if(g.stage==='river'){pokerShowdown(false);return}g.msg=`${g.roundName}：共有カードが公開されました。`;renderPoker()}
+function pokerShowdown(allFold){let g=pokerCpu;if(!g||g.showDown)return;g.showDown=true;g.stage='showdown';let alive=g.players.filter(p=>!p.fold);if(allFold&&alive.length===1){let winner=alive[0];winner.chips+=g.pot;g.msg=`全員フォールド。${winner.name} がポット ${g.pot} 🪙 を獲得！`;g.pot=0;renderPoker();if(winner===g.players[0])recordPersonal('pokerChips',winner.chips);return}if(!g.board.length)g.board=g.deck.slice(0,5);alive.sort((a,b)=>comparePoker(pokerScore([...b.hand,...g.board]),pokerScore([...a.hand,...g.board])));let winner=alive[0],best=pokerScore([...winner.hand,...g.board]);winner.chips+=g.pot;g.msg=`ショーダウン！${winner.name} の勝ち — ${pokerNameScore([...winner.hand,...g.board])} ／ ポット ${g.pot} 🪙`;g.pot=0;if(winner===g.players[0])recordPersonal('pokerChips',winner.chips);g.roundName='ショーダウン';renderPoker()}
+function renderPoker(){let g=pokerCpu;if(!g)return;const modal=document.querySelector('.modal');modal?.classList.add('poker-modal');let boardCount=g.board.length;let blanks=Array.from({length:5-boardCount},()=>'<span class="playing-card back">裏</span>').join('');let cpuHands=g.players.slice(1).map(p=>`<div class="player-badge ${p.fold?'folded':''}"><b>${p.name}</b><br>残り ${p.chips} 🪙　賭け ${p.committed||0} 🪙<br>${p.fold?'フォールド':g.showDown?p.hand.map(cardText).join(' '):(p.lastAction||'行動待ち')}</div>`).join('');let stageNames=['preflop','flop','turn','river','showdown'],stageIndex=stageNames.indexOf(g.stage);let stages=stageNames.map((s,i)=>`<span class="${i<stageIndex?'done':i===stageIndex?'current':''}"></span>`).join('');let handName=g.stage==='showdown'?pokerNameScore([...g.players[0].hand,...g.board]):g.board.length>=3?`役候補：${pokerNameScore([...g.players[0].hand,...g.board])}`:'役はリバーで確定';content.innerHTML=`<div class="poker-shell"><div class="poker-stage">${stages}</div><div class="poker-status"><b>${g.roundName}</b><span>${g.msg}</span></div><div class="poker-ship-table"><div class="community-label">コミュニティカード</div><div class="community">${g.board.map(c=>`<span class="playing-card ${c.s===1||c.s===2?'red':''}">${cardText(c)}</span>`).join('')}${blanks}</div><div class="poker-cpu-row">${cpuHands}</div></div><div class="poker-hand-label">あなたの手札　賭け <b>${g.players[0].committed||0} 🪙</b>　残り <b>${g.players[0].chips} 🪙</b>　役候補 <b>${handName}</b></div><div class="poker-card-row">${g.players[0].hand.map(c=>`<span class="playing-card large ${c.s===1||c.s===2?'red':''}">${cardText(c)}</span>`).join('')}</div><div class="poker-pot-row"><span>ポット　<b>${g.pot} 🪙</b></span><span>あなた　<b>${g.players[0].chips} 🪙</b></span></div><div class="poker-actions">${g.showDown?`<button class="poker-call" onclick="pokerDeal()">次のハンド</button><button class="poker-check" onclick="openCpuSettings('poker')">設定変更</button>`:`<button class="poker-fold" onclick="pokerChoice('fold')">フォールド</button><button class="poker-check" onclick="pokerChoice('check')">チェック</button><button class="poker-call" onclick="pokerChoice('call')">コール ${g.bet}</button><button class="poker-raise" onclick="pokerChoice('raise')">レイズ ${g.bet*2}</button>`}</div></div>`}
+function daifugoSettings(){cfgShell('daifugo',`<div class="setting-grid">${selectField('dCount','参加人数',[['1','2人（ソロ＋1CPU）'],['2','3人'],['3','4人'],['4','5人'],['5','最大6人']])}</div><div class="ability-list">${toggleField('dRevo','革命',true)}${toggleField('d8','8切り',true)}${toggleField('d7','7渡し',true)}${toggleField('d10','10捨て',true)}${toggleField('d11','11バック',true)}${toggleField('dJoker','ジョーカー',true)}</div><p class="hint">最大6人まで。手札枚数・場札・手番・順位を常時表示します。</p>`,'startDaifugo()')}
 function startDaifugo(){let n=Number($id('dCount').value),deck=[];for(let s=0;s<4;s++)for(let r=3;r<=15;r++)deck.push({s,r});if($id('dJoker').checked)deck.push({s:4,r:16});deck.sort(()=>Math.random()-.5);let players=Array.from({length:n+1},(_,i)=>({name:i?'CPU'+i:'あなた',hand:[],done:false}));deck.forEach((c,i)=>players[i%players.length].hand.push(c));players.forEach(p=>p.hand.sort((a,b)=>a.r-b.r));daifugo={players,turn:0,lead:0,last:null,passes:0,selected:[],rules:{revo:$id('dRevo').checked,eight:$id('d8').checked,seven:$id('d7').checked,ten:$id('d10').checked,eleven:$id('d11').checked},rev:false,msg:'あなたの番。',rank:[],stage:'play'};renderDaifugo()}
-function dVal(c){return c.r+(daifugo.rev?-2:0)}
+function dVal(c){
+ if(c.r===16)return 16;
+ return daifugo.rev?(18-c.r):c.r;
+}
 function daifugoCardText(c){return `${c.r===14?'A':c.r===15?'2':c.r===16?'🃏':c.r}${ngSuit[c.s]||''}`}
-function daifugoPlay(){let g=daifugo,p=g.players[0],cs=g.selected.map(i=>p.hand[i]).sort((a,b)=>a.r-b.r);if(!cs.length)return;let valid=cs.length===1||cs.every(c=>c.r===cs[0].r);if(!valid)return g.msg='同じ数字を選んでね。',renderDaifugo();if(g.last&&(cs.length!==g.last.n||dVal(cs[0])<=g.last.v))return g.msg='同じ枚数で、前より強いカードを出そう。',renderDaifugo();cs.slice().forEach(c=>p.hand.splice(p.hand.indexOf(c),1));g.last={n:cs.length,v:dVal(cs[0]),owner:0};g.passes=0;g.msg='あなた：'+cs.map(daifugoCardText).join(' ');g.selected=[];if(!p.hand.length){g.rank.push('あなた');return daifugoFinish()}if(g.rules.eight&&cs.some(c=>c.r===8)){g.last=null;g.msg+=' — 8切り！'}if(g.rules.revo&&cs.length===4)g.rev=!g.rev;if(g.rules.eleven&&cs.some(c=>c.r===11))g.rev=!g.rev;g.turn=1;renderDaifugo();setTimeout(daifugoCpu,450)}
-function daifugoCpu(){let g=daifugo;if(!g)return;let p=g.players[g.turn];if(!p||p.done){g.turn=(g.turn+1)%g.players.length;return daifugoCpu()}let n=g.last?.n||1,byRank={};p.hand.forEach(c=>(byRank[c.r]??=[]).push(c));let chosen=Object.keys(byRank).map(Number).sort((a,b)=>a-b).find(r=>byRank[r].length>=n&&(!g.last||dVal({r})>g.last.v));if(chosen!=null){let cs=byRank[chosen].slice(0,n);cs.forEach(c=>p.hand.splice(p.hand.indexOf(c),1));g.last={n,v:dVal(cs[0]),owner:g.turn};g.passes=0;g.msg=`${p.name}：${cs.map(daifugoCardText).join(' ')}`;if(!p.hand.length){p.done=true;g.rank.push(p.name)}}else{g.passes++;g.msg=`${p.name} はパス。`;if(g.passes>=g.players.length-1){g.last=null;g.passes=0;g.msg+=' 場が流れた！'}}g.turn=(g.turn+1)%g.players.length;if(g.rank.length===g.players.length-1)return daifugoFinish();renderDaifugo();if(g.turn!==0)setTimeout(daifugoCpu,500)}
+function daifugoPlay(){
+ let g=daifugo,p=g.players[0];
+ let cs=g.selected.map(i=>p.hand[i]).filter(Boolean).sort((a,b)=>a.r-b.r);
+ if(!cs.length)return;
+ let valid=cs.length===1||cs.every(c=>c.r===cs[0].r);
+ if(!valid)return g.msg='同じ数字のカードを選んでね。',renderDaifugo();
+ if(g.last&&(cs.length!==g.last.n||dVal(cs[0])<=g.last.v))return g.msg='同じ枚数で、場札より強いカードを出そう。',renderDaifugo();
+ cs.slice().forEach(c=>p.hand.splice(p.hand.indexOf(c),1));
+ g.last={n:cs.length,v:dVal(cs[0]),cards:[...cs],owner:0};
+ g.passes=0;
+ g.msg='あなた：'+cs.map(daifugoCardText).join(' ');
+ g.selected=[];
+ if(!p.hand.length){g.rank.push('あなた');return daifugoFinish()}
+ if(g.rules.eight&&cs.some(c=>c.r===8)){g.last=null;g.msg+=' — 8切り！'}
+ if(g.rules.revo&&cs.length===4){g.rev=!g.rev;g.last.v=dVal(cs[0]);g.msg+=' — 革命！';}
+ if(g.rules.eleven&&cs.some(c=>c.r===11)){g.rev=!g.rev;g.last.v=dVal(cs[0]);g.msg+=' — 11バック！';}
+ g.turn=1;
+ renderDaifugo();
+ setTimeout(daifugoCpu,450);
+}
+function daifugoCpu(){
+ let g=daifugo;if(!g)return;
+ let p=g.players[g.turn];
+ if(!p||p.done){g.turn=(g.turn+1)%g.players.length;return daifugoCpu()}
+ let n=g.last?.n||1,byRank={};
+ p.hand.forEach(c=>(byRank[c.r]??=[]).push(c));
+ let ranks=Object.keys(byRank).map(Number).sort((a,b)=>dVal({r:a})-dVal({r:b}));
+ let chosen=ranks.find(r=>byRank[r].length>=n&&(!g.last||dVal({r})>g.last.v));
+ if(chosen!=null){
+  let cs=byRank[chosen].slice(0,n);
+  cs.forEach(c=>p.hand.splice(p.hand.indexOf(c),1));
+  g.last={n,v:dVal(cs[0]),cards:[...cs],owner:g.turn};
+  g.passes=0;
+  g.msg=`${p.name}：${cs.map(daifugoCardText).join(' ')}`;
+  if(!p.hand.length){p.done=true;g.rank.push(p.name)}
+  if(g.rules.eight&&cs.some(c=>c.r===8)){g.last=null;g.msg+=' — 8切り！'}
+  if(g.rules.revo&&n===4){g.rev=!g.rev;g.last.v=dVal(cs[0]);g.msg+=' — 革命！'}
+  if(g.rules.eleven&&cs.some(c=>c.r===11)){g.rev=!g.rev;g.last.v=dVal(cs[0]);g.msg+=' — 11バック！'}
+ }else{
+  g.passes++;
+  g.msg=`${p.name} はパス。`;
+  if(g.passes>=g.players.length-1){g.last=null;g.passes=0;g.msg+=' 場が流れた！'}
+ }
+ g.turn=(g.turn+1)%g.players.length;
+ if(g.rank.length===g.players.length-1)return daifugoFinish();
+ renderDaifugo();
+ if(g.turn!==0)setTimeout(daifugoCpu,500);
+}
 function daifugoFinish(){let g=daifugo;g.players.filter(p=>!p.done).forEach(p=>g.rank.push(p.name));g.stage='done';if(g.rank[0]==='あなた')recordPersonal('daifugoWins',Number(accountUser?.records?.daifugoWins||0)+1);renderDaifugo()}
-function renderDaifugo(){let g=daifugo;if(!g)return;let p=g.players[0];content.innerHTML=`<p class="sub">${g.msg}</p><div class="player-badges">${g.players.map((x,i)=>`<span class="player-badge">${x.name}　${x.hand.length}枚 ${i===g.turn&&g.stage!=='done'?'👈':''}</span>`).join('')}</div><div class="poker-table">場：${g.last?`${g.last.n}枚 / 強さ${g.last.v}`:'なし'}　${g.rev?'革命中':''}</div><div class="hand">${p.hand.map((c,i)=>`<button class="${g.selected.includes(i)?'selected':''}" onclick="daifugoSelect(${i})"><span class="playing-card ${c.s%2?'red':''}">${daifugoCardText(c)}</span></button>`).join('')}</div><div class="gamefoot">${g.stage==='done'?`<b>順位：${g.rank.join(' → ')}</b><button class="action" onclick="startDaifugo()">もう一度</button>`:g.turn===0?`<button class="action" onclick="daifugoPlay()">カードを出す</button><button class="account-btn" onclick="daifugoPass()">パス</button>`:`CPUが考え中…`}</div>`}
+function renderDaifugo(){
+ let g=daifugo;if(!g)return;
+ const modal=document.querySelector('.modal');modal?.classList.add('poker-modal');
+ let p=g.players[0];
+ let playerRows=g.players.map((x,i)=>`<div class="player-badge ${x.done?'folded':''}"><b>${x.name}</b><br>${x.done?'順位確定':x.hand.length+'枚'} ${i===g.turn&&g.stage!=='done'?'◀ 手番':''}</div>`).join('');
+ let field=g.last&&g.last.cards&&g.last.cards.length
+  ?`<div class="daifugo-field">${g.last.cards.map(c=>`<span class="playing-card ${c.s===1||c.s===2?'red':''}">${daifugoCardText(c)}</span>`).join('')}<span class="player-badge">${g.last.n}枚　強さ ${g.last.v}</span></div>`
+  :'<div class="daifugo-field empty">場は流れています</div>';
+ let selectedNames=g.selected.length?g.selected.map(i=>daifugoCardText(p.hand[i])).filter(Boolean).join(' + '):'なし';
+ let hand=p.hand.map((c,i)=>`<button class="daifugo-card ${g.selected.includes(i)?'selected':''}" style="position:relative;background:transparent;border:0;padding:0 2px" onclick="daifugoSelect(${i})"><span class="playing-card large ${g.selected.includes(i)?'selected':''} ${c.s===1||c.s===2?'red':''}">${daifugoCardText(c)}</span>${g.selected.includes(i)?'<span style="position:absolute;left:50%;bottom:-14px;transform:translateX(-50%);white-space:nowrap;color:#171923;background:#ffd166;border-radius:10px;padding:2px 7px;font-size:10px;font-weight:900">選択中</span>':''}</button>`).join('');
+ content.innerHTML=`<div class="poker-shell"><div class="poker-status"><b>大富豪　${g.stage==='done'?'結果':'手番：'+g.players[g.turn].name}</b><span>${g.msg}</span></div><div class="poker-cpu-row">${playerRows}</div><div class="poker-ship-table"><div class="community-label">場札 ${g.rev?'・革命中':''}</div>${field}</div><div class="poker-hand-label">あなたの手札　<b>${p.hand.length}枚</b>　選択中 <b>${g.selected.length}枚：${selectedNames}</b></div><div class="poker-card-row daifugo-hand">${hand}</div><div class="poker-actions">${g.stage==='done'?`<button class="poker-call" onclick="startDaifugo()">もう一度</button><button class="poker-check" onclick="daifugoSettings()">設定変更</button>`:g.turn===0?`<button class="poker-fold" onclick="daifugoPass()">パス</button><button class="poker-call" onclick="daifugoPlay()" ${g.selected.length?'':'disabled'}>カードを出す ${g.selected.length?'('+g.selected.length+'枚)':''}</button>`:`<button class="poker-check" disabled>CPUが考え中…</button>`}</div><div class="poker-status" style="margin-top:8px"><b>順位</b><span>${g.rank.length?g.rank.join(' → '):'まだ確定していません'}</span></div></div>`;
+}
 function daifugoSelect(i){if(daifugo.turn!==0||daifugo.stage==='done')return;let a=daifugo.selected;a.includes(i)?daifugo.selected=a.filter(x=>x!==i):a.push(i);renderDaifugo()}
 function daifugoPass(){let g=daifugo;if(g.turn!==0)return;g.passes++;g.msg='あなたはパス。';if(g.passes>=g.players.length-1){g.last=null;g.passes=0;g.msg+=' 場が流れた！'}g.turn=1;renderDaifugo();setTimeout(daifugoCpu,400)}
+}
 </script>
 
 <!-- ========== Among Us 本体（大幅アップグレード） ========== -->
@@ -434,8 +602,10 @@ function daifugoPass(){let g=daifugo;if(g.turn!==0)return;g.passes++;g.msg='あ�
     document.getElementById('welcomeErr').textContent='';
     document.getElementById('amongusHud').classList.remove('show');
     document.getElementById('amongusActionDock').classList.remove('show');
+    document.getElementById('amongusMoveStick').classList.remove('show');
   };
   window.closeAmongUs=function(){
+    resetAmongUsMove();
     document.getElementById('amongusApp').classList.add('hidden');
     document.querySelector('header').style.display='';
     document.querySelector('main').style.display='';
@@ -444,6 +614,7 @@ function daifugoPass(){let g=daifugo;if(g.turn!==0)return;g.passes++;g.msg='あ�
     App.mode='closed';
     document.getElementById('amongusHud').classList.remove('show');
     document.getElementById('amongusActionDock').classList.remove('show');
+    document.getElementById('amongusMoveStick').classList.remove('show');
     if(timerTicker){clearInterval(timerTicker);timerTicker=null;}
   };
 
@@ -617,6 +788,7 @@ function daifugoPass(){let g=daifugo;if(g.turn!==0)return;g.passes++;g.msg='あ�
     App.mode='play';updateCamera();buildNav();document.getElementById('gameover').classList.add('hidden');
     document.getElementById('amongusHud').classList.add('show');
     document.getElementById('amongusActionDock').classList.add('show');
+    if(matchMedia('(pointer:coarse)').matches)document.getElementById('amongusMoveStick').classList.add('show');
     updateAmongUsHud();
   }
   function updateCamera(){const me=G.me;const vw=W/ZOOM,vh=H/ZOOM;G.cam.x=clamp(me.x-vw/2,0,Math.max(0,MAP_W-vw));G.cam.y=clamp(me.y-vh/2,0,Math.max(0,MAP_H-vh));}
@@ -657,11 +829,13 @@ function daifugoPass(){let g=daifugo;if(g.turn!==0)return;g.passes++;g.msg='あ�
       let vx=0,vy=0;
       if(keys['w']||keys['arrowup'])vy-=1;if(keys['s']||keys['arrowdown'])vy+=1;
       if(keys['a']||keys['arrowleft'])vx-=1;if(keys['d']||keys['arrowright'])vx+=1;
+      vx+=touchMove.x;vy+=touchMove.y;
       const len=Math.hypot(vx,vy);
-      if(len>0){vx/=len;vy/=len;me.face=vx>0?1:-1;}
+      const moveStrength=Math.min(len,1);
+      if(moveStrength>0.08){vx/=len;vy/=len;me.face=vx>0?1:-1;}else{vx=0;vy=0;}
       const sp=190*G.settings.speed;
-      moveEntity(me,vx*sp*dt,vy*sp*dt);
-      me.moving=len>0;
+      moveEntity(me,vx*sp*dt*moveStrength,vy*sp*dt*moveStrength);
+      me.moving=moveStrength>0.08;
     } else me.moving=false;
     for(const p of G.players)if(p.killCd>0)p.killCd-=dt;
     for(const p of G.players)if(p.isBot&&p.alive&&!p.inVent)updateBot(p,dt,inGrace);
@@ -775,6 +949,30 @@ function daifugoPass(){let g=daifugo;if(g.turn!==0)return;g.passes++;g.msg='あ�
   }
 
   // === 入力 ===
+  const touchMove={x:0,y:0};
+  const amongusMoveStick=document.getElementById('amongusMoveStick');
+  const amongusMoveKnob=document.getElementById('amongusMoveKnob');
+  function updateAmongUsMove(e){
+    const rect=amongusMoveStick.getBoundingClientRect();
+    const maxRadius=Math.min(rect.width,rect.height)/2-34;
+    let dx=e.clientX-(rect.left+rect.width/2),dy=e.clientY-(rect.top+rect.height/2);
+    const distance=Math.hypot(dx,dy);
+    if(distance>maxRadius){dx=dx/distance*maxRadius;dy=dy/distance*maxRadius}
+    touchMove.x=dx/maxRadius;touchMove.y=dy/maxRadius;
+    amongusMoveKnob.style.setProperty('--stick-x',`${dx}px`);
+    amongusMoveKnob.style.setProperty('--stick-y',`${dy}px`);
+    amongusMoveKnob.style.transform='translate(calc(-50% + var(--stick-x)),calc(-50% + var(--stick-y)))';
+  }
+  function resetAmongUsMove(){
+    touchMove.x=0;touchMove.y=0;
+    amongusMoveKnob.style.removeProperty('--stick-x');
+    amongusMoveKnob.style.removeProperty('--stick-y');
+    amongusMoveKnob.style.transform='';
+  }
+  amongusMoveStick.addEventListener('pointerdown',e=>{e.preventDefault();amongusMoveStick.setPointerCapture(e.pointerId);updateAmongUsMove(e)});
+  amongusMoveStick.addEventListener('pointermove',e=>{if(amongusMoveStick.hasPointerCapture(e.pointerId))updateAmongUsMove(e)});
+  amongusMoveStick.addEventListener('pointerup',resetAmongUsMove);
+  amongusMoveStick.addEventListener('pointercancel',resetAmongUsMove);
   addEventListener('keydown',e=>{
     if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA')return;
     const k=e.key.toLowerCase();keys[k]=true;
@@ -802,6 +1000,7 @@ function daifugoPass(){let g=daifugo;if(g.turn!==0)return;g.passes++;g.msg='あ�
     if(k==='f'&&G.me.alive&&G.me.isImpostor)openSabotageMenu();
   });
   addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false;});
+  addEventListener('blur',()=>{keys.w=keys.a=keys.s=keys.d=false;resetAmongUsMove();});
 
   function onUse(){
     const me=G.me;
@@ -920,6 +1119,7 @@ function daifugoPass(){let g=daifugo;if(g.turn!==0)return;g.passes++;g.msg='あ�
   // === 会議 ===
   function startMeeting(callerId,reason){
     if(G.state!=='play')return;
+    resetAmongUsMove();
     document.getElementById('amongusActionDock').classList.remove('show');
     document.getElementById('amongusHud').classList.remove('show');
     if(G.me.inVent)exitVent();
@@ -1236,6 +1436,7 @@ function daifugoPass(){let g=daifugo;if(g.turn!==0)return;g.passes++;g.msg='あ�
     if(G&&(App.mode==='meeting'||App.mode==='over')){
       document.getElementById('amongusActionDock').classList.remove('show');
       document.getElementById('amongusHud').classList.remove('show');
+      document.getElementById('amongusMoveStick').classList.remove('show');
     }
     render();requestAnimationFrame(loop);
   }

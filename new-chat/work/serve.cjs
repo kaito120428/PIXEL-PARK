@@ -6,6 +6,7 @@ const { promisify } = require('node:util');
 const scrypt = promisify(crypto.scrypt);
 
 const pagePath = path.join(__dirname, '..', 'outputs', 'index.html');
+const outputDir = path.join(__dirname, '..', 'outputs');
 const dbPath = path.join(__dirname, 'accounts.json');
 const sessions = new Map();
 if (!fs.existsSync(dbPath)) fs.writeFileSync(dbPath, JSON.stringify({ accounts: [] }, null, 2));
@@ -114,10 +115,27 @@ async function handleApi(req, res, url) {
 const server = http.createServer(async (request, response) => {
   const url = new URL(request.url, 'http://localhost');
   if (url.pathname.startsWith('/api/')) return handleApi(request, response, url);
-  if (request.method !== 'GET' || !['/', '/index.html'].includes(url.pathname)) {
+  if (request.method !== 'GET') {
     response.writeHead(404, { 'content-type': 'text/plain; charset=utf-8' });
     response.end('Not found');
     return;
+  }
+  let requestedPath = pagePath;
+  if (url.pathname === '/' || url.pathname === '/index.html') requestedPath = pagePath;
+  else {
+    const name = decodeURIComponent(url.pathname).replace(/^\/+/, '');
+    const candidate = path.resolve(outputDir, name);
+    if (!candidate.startsWith(outputDir + path.sep) || path.extname(candidate).toLowerCase() !== '.html') {
+      response.writeHead(404, { 'content-type': 'text/plain; charset=utf-8' });
+      response.end('Not found');
+      return;
+    }
+    if (!fs.existsSync(candidate)) {
+      response.writeHead(404, { 'content-type': 'text/plain; charset=utf-8' });
+      response.end('Not found');
+      return;
+    }
+    requestedPath = candidate;
   }
   response.writeHead(200, {
     'content-type': 'text/html; charset=utf-8',
@@ -125,7 +143,7 @@ const server = http.createServer(async (request, response) => {
     'x-content-type-options': 'nosniff',
     'referrer-policy': 'strict-origin-when-cross-origin'
   });
-  response.end(fs.readFileSync(pagePath));
+  response.end(fs.readFileSync(requestedPath));
 });
 
 server.listen(3001, '0.0.0.0', () => {
