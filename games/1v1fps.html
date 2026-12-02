@@ -2,10 +2,56 @@
 <html>
 <head>
   <meta charset="utf-8">
-  <title>Valorant-like 1v1 Prototype - Full</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>PIXEL PARK | Arena FPS</title>
   <style>
     body { margin: 0; overflow: hidden; background: #111; touch-action: none; }
-    #hud { position: fixed; top: 14px; left: 14px; z-index:30; opacity:0; visibility:hidden; padding:10px 14px; border-left:3px solid #ff4655; background:linear-gradient(90deg,#0f1923dd,#0f192399); color:#f5f5f5; font-family:monospace; font-size:13px; line-height:1.75; letter-spacing:.04em; text-shadow:1px 1px 2px #000; }
+    #hud { position:fixed; inset:0; z-index:30; display:flex; flex-direction:column; justify-content:space-between; color:#f4f8fc; font-family:Arial,sans-serif; text-shadow:0 1px 3px #000b; opacity:0; visibility:hidden; pointer-events:none; }
+    #scoreboard { display:grid; grid-template-columns:1fr auto 1fr; align-items:stretch; width:min(440px,calc(100vw - 112px)); margin:12px auto 0; border:1px solid #e6f4f533; background:linear-gradient(90deg,#101d28d9,#18232dcc,#101d28d9); clip-path:polygon(0 0,100% 0,100% 74%,95% 100%,5% 100%,0 74%); }
+    .score-team { display:flex; align-items:center; gap:9px; min-width:0; padding:7px 12px 10px; background:linear-gradient(90deg,#55d9c533,transparent); }
+    .score-team.rival { justify-content:flex-end; background:linear-gradient(270deg,#ff858533,transparent); }
+    .score-side { color:#d5e0e9; font-size:10px; font-weight:800; letter-spacing:.12em; }
+    .score-value { min-width:20px; font-size:22px; font-weight:800; font-variant-numeric:tabular-nums; text-align:center; }
+    .score-team.player .score-value { color:#83f0d7; }
+    .score-team.rival .score-value { color:#ffaaa5; }
+    .round-display { display:flex; flex-direction:column; justify-content:center; align-items:center; min-width:112px; padding:3px 12px 7px; border-inline:1px solid #e6f4f533; text-align:center; }
+    .round-display small { color:#98aab8; font-size:8px; font-weight:700; letter-spacing:.18em; }
+    .round-display strong { margin-top:3px; font-size:13px; letter-spacing:.08em; }
+    #bottomHud { display:grid; grid-template-columns:minmax(180px,1fr) minmax(264px,auto) minmax(160px,1fr); align-items:end; gap:clamp(12px,3vw,34px); margin:0 26px 20px; }
+    #vitals, #weaponHud { box-sizing:border-box; min-width:0; padding:10px 13px; border:1px solid #e6f4f533; background:linear-gradient(110deg,#101c28e8,#101c2899); }
+    #vitals { border-left:3px solid #73e5ce; clip-path:polygon(0 0,100% 0,100% 100%,0 100%,0 22%); }
+    .health-row { display:flex; align-items:center; gap:11px; }
+    #healthValue { min-width:48px; color:#fff; font-size:38px; line-height:1; font-variant-numeric:tabular-nums; }
+    .meter-stack { flex:1; min-width:0; }
+    .meter-label { display:flex; justify-content:space-between; margin-bottom:4px; color:#b8c6cf; font-size:9px; font-weight:800; letter-spacing:.12em; }
+    .meter-label b { color:#f4f8fc; font-size:10px; font-variant-numeric:tabular-nums; }
+    .meter { height:6px; overflow:hidden; background:#dce7ed24; }
+    .meter-fill { display:block; width:100%; height:100%; transition:width .15s ease; }
+    #healthFill { background:linear-gradient(90deg,#55d9b8,#c2ffe5); }
+    #shieldFill { background:linear-gradient(90deg,#6abfff,#bce7ff); }
+    .shield-row { display:flex; align-items:center; gap:8px; margin-top:9px; }
+    .shield-glyph { color:#8dd3ff; font-size:14px; }
+    .shield-row .meter { flex:1; }
+    #skills { display:flex; justify-content:center; align-items:end; gap:7px; color:#f4f8fc; }
+    .skill { position:relative; display:grid; justify-items:center; gap:4px; width:58px; padding:7px 4px 6px; border:1px solid #e4f2f43d; border-bottom:2px solid #83e6d1; background:linear-gradient(#1b2938dd,#111a25e8); text-align:center; }
+    .skill-icon { display:grid; place-items:center; width:29px; height:29px; border:1px solid #b9d1da99; background:linear-gradient(145deg,#334b5b,#192833); color:#c9fff1; font-size:16px; }
+    .skill-key { position:absolute; top:-7px; left:-5px; min-width:15px; padding:2px 3px; background:#e8f4f2; color:#14212a; font-size:9px; font-weight:900; }
+    .skill-name { color:#c9d6dc; font-size:8px; font-weight:800; letter-spacing:.08em; }
+    .skill .cd { min-height:10px; color:#83e6d1; font-size:8px; font-weight:800; }
+    #weaponHud { justify-self:end; width:min(190px,100%); border-right:3px solid #ff9693; text-align:right; clip-path:polygon(0 0,100% 0,100% 100%,0 100%,0 18%); }
+    .weapon-heading { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+    .weapon-heading span { color:#9eb0bd; font-size:9px; font-weight:800; letter-spacing:.12em; }
+    #hudWeapon { color:#fff; font-size:13px; font-weight:900; letter-spacing:.08em; }
+    #weaponStatus { color:#83e6d1; font-size:8px; font-weight:800; letter-spacing:.1em; }
+    .ammo-row { display:flex; align-items:baseline; justify-content:flex-end; gap:5px; margin-top:2px; font-variant-numeric:tabular-nums; }
+    #ammoCurrent { color:#fff; font-size:32px; line-height:1; }
+    .ammo-separator, #ammoReserve { color:#aab8c2; font-size:15px; }
+    #hitEffects { position:fixed; inset:0; z-index:31; overflow:hidden; pointer-events:none; }
+    .hit-splatter-dot { position:absolute; width:5px; height:8px; border-radius:65% 35% 65% 40%; background:linear-gradient(145deg,#ff8580,#d9364d 70%); box-shadow:0 0 7px #f0445677; opacity:0; animation:hit-splatter-burst 380ms ease-out forwards; }
+    @keyframes hit-splatter-burst {
+      0% { opacity:.95; transform:translate(-50%,-50%) scale(1) rotate(var(--angle)); }
+      100% { opacity:0; transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.28) rotate(calc(var(--angle) + 60deg)); }
+    }
     #crosshair { --gap: 4px; position: fixed; top:50%; left:50%; z-index:30; width:24px; height:24px; margin:-12px 0 0 -12px; pointer-events:none; opacity:0; visibility:hidden; color:#f5f5f5; }
     #crosshair .line { position:absolute; display:block; background:currentColor; border-radius:1px; box-shadow:0 0 0 1px #111,0 0 2px #111; }
     #crosshair .top, #crosshair .bottom { width:2px; height:6px; left:11px; }
@@ -16,10 +62,6 @@
     #crosshair .right { left:calc(50% + var(--gap)); }
     body.fps-playing #hud, body.fps-playing #crosshair, body.fps-playing #skills { opacity:1; visibility:visible }
     #msg { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); color: #fff; font-size: 32px; font-family: sans-serif; display: none; text-shadow: 2px 2px 4px #000; }
-    #skills { position: fixed; bottom: 20px; left: 50%; z-index:30; transform: translateX(-50%); color: #fff; font-family: monospace; font-size: 13px; display: flex; gap: 20px; text-shadow: 1px 1px 2px #000; opacity:0; visibility:hidden }
-    .skill { text-align: center; }
-    .skill .key { background: rgba(255,255,255,0.2); padding: 2px 8px; border-radius: 4px; font-weight: bold; }
-    .skill .cd { color: #ff6666; }
     #fpsLobby { position: fixed; inset: 0; z-index: 1000; width:100%; height:100vh; height:100dvh; display:flex; align-items:center; justify-content:center; box-sizing:border-box; background: radial-gradient(circle at 50% 30%, #263859, #090d18 75%); font-family: 'Segoe UI', sans-serif; color:#fff; }
     #fpsLobby.hidden { display:none }
     #fpsLobby .panel { width:min(520px,calc(100vw - 24px)); border:2px solid #7e90b2; border-radius:16px; background:#111a2add; box-shadow:0 24px 70px #000b; padding:24px; text-align:center }
@@ -41,6 +83,7 @@
     #fpsTrainingStart { width:100%; min-height:48px; border:2px solid #ff7b82; border-radius:9px; background:linear-gradient(#ff6874,#b92c35); color:#fff; font-weight:900 }
     #trainingHud { position:fixed; top:58px; right:14px; z-index:35; display:none; min-width:190px; padding:10px 14px; border-right:3px solid #ff4655; background:linear-gradient(270deg,#0f1923ee,#0f192399); color:#fff; font:13px/1.8 monospace; text-align:right; text-shadow:1px 1px 2px #000 }
     body.training-mode #hud, body.training-mode #skills { display:none }
+    body.training-mode #touchActions { display:none }
     body.training-mode #trainingHud { display:block }
     #trainingResult { position:fixed; inset:0; z-index:900; display:none; align-items:center; justify-content:center; background:#05080dcc; color:#fff; font-family:'Segoe UI',sans-serif }
     #trainingResult.show { display:flex }
@@ -52,15 +95,33 @@
     #trainingResult #trainingRetry { border-color:#ff7b82; background:#b92c35 }
     #fpsExit { position:fixed; right:12px; top:12px; z-index:60; display:none; border:2px solid #8392b1; border-radius:8px; background:#172238cc; color:#fff; padding:9px 12px; font-weight:900 }
     #fpsExit.show { display:block }
-    #touchControls { display:none; position:fixed; inset:0; z-index:40; pointer-events:none }
+    #touchControls { display:none; position:fixed; inset:0; z-index:40; pointer-events:none; user-select:none }
     #touchControls.show { display:block }
     #touchLeft { position:absolute; left:18px; bottom:18px; width:clamp(124px,24vw,164px); height:clamp(124px,24vw,164px); border:2px solid #dce6f733; border-radius:50%; background:radial-gradient(circle,#26375399,#10192744); pointer-events:auto; touch-action:none }
     #touchLeft:before { content:""; position:absolute; inset:24%; border:1px solid #ffffff22; border-radius:50%; pointer-events:none }
     #touchMoveKnob { position:absolute; left:50%; top:50%; width:62px; height:62px; border:2px solid #dce6f7aa; border-radius:50%; background:#7186aacc; box-shadow:0 4px 14px #0008; transform:translate(-50%,-50%); pointer-events:none }
-    #touchRight { position:absolute; right:12px; top:16%; bottom:12%; width:min(43vw,360px); pointer-events:none }
+    #touchRight { position:absolute; right:12px; top:16%; bottom:18%; width:min(50vw,380px); pointer-events:none }
     .touch-pad-btn { position:absolute; border-radius:50%; touch-action:none }
-    #touchFire{right:0;bottom:0;width:68px;height:68px;border:3px solid #ffaaa9;background:#d43e45dd;color:#fff;font-size:13px;font-weight:900;pointer-events:auto}
-    #touchAim{inset:0;border:1px solid #ffffff12;border-radius:24px;background:#ffffff05;pointer-events:auto;touch-action:none}
+    #touchAim{inset:0;z-index:0;border:0;border-radius:24px;background:transparent;pointer-events:auto;touch-action:none}
+    #touchFire { position:fixed; left:18px; top:22%; z-index:3; display:grid; place-content:center; gap:0; width:74px; height:74px; border:2px solid #d9fff0bb; border-radius:50%; background:radial-gradient(circle at 35% 30%,#607f80ee,#182a36ee); box-shadow:0 5px 18px #0008,inset 0 0 0 5px #b4eee122; color:#f5fff9; pointer-events:auto; touch-action:none }
+    #touchFire span { font-size:29px; line-height:1 }
+    #touchFire small { color:#c8ddd9; font-size:8px; font-weight:900; letter-spacing:.13em }
+    #touchActions { position:absolute; top:28%; right:10px; z-index:2; display:grid; grid-template-columns:repeat(2,52px); gap:14px 8px; pointer-events:none }
+    .touch-action { position:relative; display:grid; place-items:center; width:52px; height:52px; padding:0; border:1px solid #e1fff0a8; border-radius:50%; background:linear-gradient(145deg,#344d50ed,#111d28ed); box-shadow:0 3px 12px #0009,inset 0 0 0 4px #ffffff0b; color:#ecfff8; pointer-events:auto; touch-action:none }
+    .touch-action .touch-icon { font-size:22px; line-height:1 }
+    .touch-action .touch-key { position:absolute; left:-4px; top:-4px; min-width:15px; padding:2px 3px; border-radius:8px; background:#d9fff0; color:#17252e; font-size:9px; font-weight:900 }
+    .touch-action .touch-status { position:absolute; right:-8px; bottom:-8px; padding:2px 4px; border-radius:6px; background:#0b151deF; color:#9bffe1; font-size:7px; font-weight:900; white-space:nowrap }
+    .touch-action:disabled { border-color:#c5d3d466; background:linear-gradient(145deg,#26343bea,#111a23ea); color:#8d9aa2; }
+    .touch-action:disabled .touch-status { color:#d5a39b }
+    #touchRadar { position:absolute; top:60px; left:50%; z-index:2; display:none; width:78px; height:66px; transform:translateX(-50%); border:1px solid #c8e8df77; border-radius:8px; background:linear-gradient(145deg,#17272bd9,#0d171bcc); box-shadow:0 3px 12px #0007; pointer-events:none }
+    #touchRadar:before,#touchRadar:after { content:""; position:absolute; background:#b9e8dc30 }
+    #touchRadar:before { left:50%; top:4px; bottom:4px; width:1px }
+    #touchRadar:after { left:4px; right:4px; top:50%; height:1px }
+    #touchControls.show #touchRadar { display:block }
+    #touchRadarLabel { position:absolute; left:0; right:0; bottom:-13px; color:#d7e8e2; font-size:7px; font-weight:800; letter-spacing:.14em; text-align:center }
+    .radar-dot { position:absolute; z-index:1; width:7px; height:7px; border-radius:50%; transform:translate(-50%,-50%); box-shadow:0 0 8px currentColor }
+    #radarPlayer { background:#82f4d7; color:#82f4d7 }
+    #radarRival { background:#ff8e88; color:#ff8e88 }
     @media(pointer:fine){#touchControls{display:none!important}}
     @media(max-width:600px){
       #fpsLobby .panel{padding:16px}
@@ -72,6 +133,67 @@
       #fpsLobby .difficulty-row button{font-size:11px}
       #trainingHud{top:auto;right:10px;bottom:10px;min-width:0;padding:7px 10px;font-size:12px}
       #trainingResult .row{flex-direction:column}
+    }
+    @media(max-width:700px){
+      #scoreboard{width:min(360px,calc(100vw - 88px));margin-top:8px}
+      .score-team{gap:6px;padding:6px 8px 9px}
+      .score-value{font-size:19px}
+      .round-display{min-width:90px;padding-inline:8px}
+      #fpsExit{top:58px;right:10px}
+      #bottomHud{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px 9px;margin:0 10px calc(118px + env(safe-area-inset-bottom))}
+      #vitals{grid-column:1;grid-row:1}
+      #weaponHud{grid-column:2;grid-row:1;padding:8px 9px}
+      #healthValue{min-width:38px;font-size:30px}
+      #skills{grid-column:1/-1;grid-row:2;justify-self:center;gap:5px}
+      .skill{width:clamp(52px,15vw,62px);padding:6px 3px 5px}
+      .skill-icon{width:25px;height:25px}
+      #weaponHud{width:min(164px,100%)}
+      #ammoCurrent{font-size:27px}
+    }
+    @media(max-width:900px){
+      #scoreboard{width:min(320px,calc(100vw - 120px));margin-top:8px}
+      .score-team{padding:5px 8px 7px}
+      .score-value{font-size:17px}
+      .round-display{min-width:96px;padding:2px 8px 5px}
+      .round-display strong{font-size:12px}
+      #fpsExit{top:58px;right:10px}
+      #bottomHud{position:fixed;left:clamp(148px,28vw,220px);right:10px;bottom:calc(10px + env(safe-area-inset-bottom));grid-template-columns:minmax(0,1.3fr) minmax(88px,.8fr);gap:5px;margin:0}
+      #vitals{grid-column:1;grid-row:1;padding:6px}
+      #weaponHud{grid-column:2;grid-row:1;width:100%;padding:6px}
+      #skills{display:none}
+      #healthValue{min-width:34px;font-size:25px}
+      .meter-label{margin-bottom:3px;font-size:8px}
+      .meter{height:5px}
+      .shield-row{gap:4px;margin-top:5px}
+      #hudWeapon{font-size:10px}
+      #ammoCurrent{font-size:23px}
+      #touchActions{right:4px;grid-template-columns:repeat(2,48px);gap:13px 6px}
+      .touch-action{width:48px;height:48px}
+      #touchFire{left:16px;top:clamp(18px,7vh,46px);width:74px;height:clamp(92px,32vh,112px);border-radius:16px}
+      #touchRight{right:8px;width:min(54vw,400px)}
+    }
+    @media(max-width:500px){
+      #bottomHud{left:148px;right:7px;grid-template-columns:minmax(0,1fr) minmax(72px,.75fr)}
+      #vitals,#weaponHud{padding:5px}
+      #healthValue{min-width:27px;font-size:22px}
+      .health-row{gap:5px}
+      .meter-label{font-size:7px;letter-spacing:.08em}
+      .meter-label b{font-size:8px}
+      #weaponHud .weapon-heading:first-child span{display:none}
+      #hudWeapon{font-size:8px}
+      #weaponStatus{font-size:7px}
+      #ammoCurrent{font-size:20px}
+      .ammo-separator,#ammoReserve{font-size:12px}
+      #touchRadar{width:68px;height:58px}
+      #touchActions{top:31%;right:2px;grid-template-columns:repeat(2,44px);gap:12px 5px}
+      .touch-action{width:44px;height:44px}
+      #touchFire{left:12px;top:clamp(18px,7vh,46px);width:68px;height:clamp(92px,30vh,108px);border-radius:15px}
+      #touchFire span{font-size:27px}
+    }
+    @media(max-width:380px){
+      #bottomHud{margin-inline:7px}
+      .skill{width:49px}
+      .skill-name{font-size:7px}
     }
   </style>
 </head>
@@ -97,16 +219,71 @@
         </div>
         <button id="fpsTrainingStart">射撃訓練を開始</button>
       </section>
-      <p id="fpsTrainingNote" class="training-note" style="font-size:11px;line-height:1.5">※VALORANT実機の難易度別出現間隔は公式公開値を確認できないため、この訓練用の設定値です。</p>
+      <p id="fpsTrainingNote" class="training-note" style="font-size:11px;line-height:1.5">※出現間隔はこのトレーニング用の設定値です。</p>
       <div id="fpsStatus"></div>
     </div>
   </div>
   <button id="fpsExit">× 戻る</button>
   <div id="touchControls">
     <div id="touchLeft" aria-label="移動スティック"><span id="touchMoveKnob"></span></div>
-    <div id="touchRight"><div id="touchAim" class="touch-pad-btn" aria-label="視点操作"></div><button id="touchFire" class="touch-pad-btn">発射</button></div>
+    <button id="touchFire" aria-label="発射"><span aria-hidden="true">◎</span><small>FIRE</small></button>
+    <div id="touchRight">
+      <div id="touchAim" class="touch-pad-btn" aria-label="視点操作"></div>
+      <div id="touchActions" aria-label="能力操作">
+        <button id="touchQ" class="touch-action" type="button" aria-label="上昇">
+          <span class="touch-key">Q</span><span class="touch-icon" aria-hidden="true">↑</span><span class="touch-status">READY</span>
+        </button>
+        <button id="touchE" class="touch-action" type="button" aria-label="ダッシュ">
+          <span class="touch-key">E</span><span class="touch-icon" aria-hidden="true">↗</span><span class="touch-status">READY</span>
+        </button>
+        <button id="touchC" class="touch-action" type="button" aria-label="スモーク">
+          <span class="touch-key">C</span><span class="touch-icon" aria-hidden="true">◉</span><span class="touch-status">READY</span>
+        </button>
+        <button id="touchX" class="touch-action" type="button" aria-label="アルティメット">
+          <span class="touch-key">X</span><span class="touch-icon" aria-hidden="true">✦</span><span class="touch-status">0/3</span>
+        </button>
+      </div>
+    </div>
+    <div id="touchRadar" aria-label="アリーナレーダー">
+      <span id="radarPlayer" class="radar-dot"></span>
+      <span id="radarRival" class="radar-dot"></span>
+      <span id="touchRadarLabel">ARENA</span>
+    </div>
   </div>
-  <div id="hud"></div>
+  <div id="hud">
+    <div id="scoreboard" aria-label="Round score">
+      <div class="score-team player"><span class="score-side">YOU</span><strong id="scorePlayer" class="score-value">0</strong></div>
+      <div class="round-display"><small id="roundMode">CPU DUEL</small><strong>ROUND <span id="roundNumber">01</span></strong></div>
+      <div class="score-team rival"><strong id="scoreRival" class="score-value">0</strong><span class="score-side">RIVAL</span></div>
+    </div>
+    <div id="bottomHud">
+      <section id="vitals" aria-label="Player health and shield">
+        <div class="health-row">
+          <strong id="healthValue">100</strong>
+          <div class="meter-stack">
+            <div class="meter-label"><span>HEALTH</span><b id="healthLabel">100</b></div>
+            <div class="meter"><span id="healthFill" class="meter-fill"></span></div>
+          </div>
+        </div>
+        <div class="shield-row">
+          <span class="shield-glyph" aria-hidden="true">◇</span><span class="meter-label">SHIELD</span>
+          <div class="meter"><span id="shieldFill" class="meter-fill"></span></div>
+          <b id="shieldValue" class="meter-label">100</b>
+        </div>
+      </section>
+      <div id="skills" aria-label="Abilities">
+        <div class="skill" aria-label="Q, lift"><span class="skill-key">Q</span><span class="skill-icon" aria-hidden="true">↑</span><span class="skill-name">LIFT</span><span class="cd" id="cd-q">READY</span></div>
+        <div class="skill" aria-label="E, dash"><span class="skill-key">E</span><span class="skill-icon" aria-hidden="true">↗</span><span class="skill-name">DASH</span><span class="cd" id="cd-e">READY</span></div>
+        <div class="skill" aria-label="C, smoke"><span class="skill-key">C</span><span class="skill-icon" aria-hidden="true">◉</span><span class="skill-name">SMOKE</span><span class="cd" id="cd-c">READY</span></div>
+        <div class="skill" aria-label="X, ultimate"><span class="skill-key">X</span><span class="skill-icon" aria-hidden="true">✦</span><span class="skill-name">ULT</span><span class="cd" id="cd-x">0/3</span></div>
+      </div>
+      <section id="weaponHud" aria-label="Weapon and ammunition">
+        <div class="weapon-heading"><span>LOADOUT</span><b id="hudWeapon">VANDAL</b></div>
+        <div class="weapon-heading"><span id="weaponStatus">READY</span><span>AMMO</span></div>
+        <div class="ammo-row"><strong id="ammoCurrent">25</strong><span class="ammo-separator">/</span><span id="ammoReserve">75</span></div>
+      </section>
+    </div>
+  </div>
   <div id="trainingHud" aria-live="polite"></div>
   <div id="trainingResult">
     <div class="panel">
@@ -119,13 +296,8 @@
     </div>
   </div>
   <div id="crosshair" aria-hidden="true"><i class="line top"></i><i class="line right"></i><i class="line bottom"></i><i class="line left"></i></div>
+  <div id="hitEffects" aria-hidden="true"></div>
   <div id="msg"></div>
-  <div id="skills">
-    <div class="skill"><span class="key">Q</span><br>Updraft<br><span class="cd" id="cd-q">-</span></div>
-    <div class="skill"><span class="key">E</span><br>Tailwind<br><span class="cd" id="cd-e">-</span></div>
-    <div class="skill"><span class="key">C</span><br>Cloud<br><span class="cd" id="cd-c">-</span></div>
-    <div class="skill"><span class="key">X</span><br>Blades<br><span class="cd" id="cd-x">-</span></div>
-  </div>
   <script src="https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js"></script>
   <script type="importmap">
     { "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js" } }
@@ -604,6 +776,27 @@
       bulletTraces.push({ mesh, material, startTime: performance.now(), duration: 160 });
     }
 
+    function showHitSplatter(position) {
+      const screenPosition = position.clone().project(camera);
+      if (screenPosition.z < -1 || screenPosition.z > 1) return;
+      const effectLayer = document.getElementById('hitEffects');
+      const x = (screenPosition.x * 0.5 + 0.5) * window.innerWidth;
+      const y = (-screenPosition.y * 0.5 + 0.5) * window.innerHeight;
+      for (let i = 0; i < 7; i++) {
+        const particle = document.createElement('i');
+        const angle = Math.random() * Math.PI * 2;
+        const distance = 12 + Math.random() * 32;
+        particle.className = 'hit-splatter-dot';
+        particle.style.left = `${x}px`;
+        particle.style.top = `${y}px`;
+        particle.style.setProperty('--angle', `${Math.round(Math.random() * 360)}deg`);
+        particle.style.setProperty('--dx', `${Math.cos(angle) * distance}px`);
+        particle.style.setProperty('--dy', `${Math.sin(angle) * distance}px`);
+        effectLayer.appendChild(particle);
+        particle.addEventListener('animationend', () => particle.remove(), { once: true });
+      }
+    }
+
     function createSmoke(position) {
       const smokeMat = new THREE.MeshStandardMaterial({ color: 0xdddddd, transparent: true, opacity: 0.95 });
       const smoke = new THREE.Mesh(new THREE.SphereGeometry(2.8, 16, 16), smokeMat);
@@ -697,6 +890,13 @@
     document.getElementById('touchFire').addEventListener('pointerdown',e=>{e.preventDefault();e.currentTarget.setPointerCapture(e.pointerId);mouseDown=true});
     document.getElementById('touchFire').addEventListener('pointerup',()=>mouseDown=false);
     document.getElementById('touchFire').addEventListener('pointercancel',()=>mouseDown=false);
+    for (const [id, action] of [['touchQ',useUpdraft],['touchE',useTailwind],['touchC',useCloudBurst],['touchX',useBladeStorm]]) {
+      document.getElementById(id).addEventListener('pointerdown',event=>{
+        event.preventDefault();
+        event.stopPropagation();
+        action();
+      });
+    }
     const touchAim=document.getElementById('touchAim');let touchAimX=0,touchAimY=0;
     touchAim.addEventListener('pointerdown',e=>{e.preventDefault();touchAim.setPointerCapture(e.pointerId);touchAimX=e.clientX;touchAimY=e.clientY});
     touchAim.addEventListener('pointermove',e=>{
@@ -779,6 +979,7 @@
       if (Net.mode === 'training') {
         training.shots++;
         if (hits.length > 0 && isEnemyHitbox(hits[0].object) && enemy.alive) {
+          showHitSplatter(hits[0].point);
           training.hits++;
           training.bodyHitsLeft -= hits[0].object === enemy.headHitbox ? 3 : 1;
           if (hits[0].object === enemy.headHitbox) training.headshots++;
@@ -793,6 +994,7 @@
           updateTrainingHUD(now);
         }
       } else if (hits.length > 0 && isEnemyHitbox(hits[0].object) && enemy.alive) {
+        showHitSplatter(hits[0].point);
         const amount = hits[0].object === enemy.headHitbox ? w.damage * 2 : w.damage;
         if(Net.mode==='online')Net.send({type:'shot',amount});else damageEnemy(amount);
       }
@@ -1250,24 +1452,53 @@
     // ============================================
     // HUD
     // ============================================
+    function updateTouchAbility(id, cooldown, enabled, readyText, t) {
+      const button = document.getElementById(id);
+      const cooling = cooldown > t;
+      button.disabled = !enabled || cooling;
+      button.querySelector('.touch-status').textContent = cooling
+        ? `${Math.ceil((cooldown - t) / 1000)}s`
+        : readyText;
+    }
+
     function updateHUD() {
-      const w = WEAPONS[player.currentWeapon];
-      let status = '';
-      if (player.isEquipping) status = ' [EQUIPPING]';
-      else if (player.isReloading) status = ' [RELOADING]';
-      document.getElementById('hud').innerHTML =
-        `ROUND: ${player.wins} - ${player.losses}<br>` +
-        `WEAPON: ${w.name}${status}<br>` +
-        `AMMO: ${player.ammo} / ${player.reserve}<br>` +
-        `SHIELD: ${Math.ceil(player.shield)}  HP: ${Math.ceil(player.health)}<br>` +
-        `ENEMY SHIELD: ${Math.ceil(enemy.shield)} / HP: ${Math.ceil(enemy.health)}<br>` +
-        `ULT: ${player.ultPoints}/3`;
+      const weaponLabel = { vandal:'RIFLE A', phantom:'RIFLE B', sheriff:'SIDEARM' }[player.currentWeapon] || 'WEAPON';
+      const health = Math.ceil(player.health);
+      const shield = Math.ceil(player.shield);
+      const status = player.isEquipping ? 'SWITCHING' : player.isReloading ? 'RELOADING' : 'READY';
+      document.getElementById('scorePlayer').textContent = player.wins;
+      document.getElementById('scoreRival').textContent = player.losses;
+      document.getElementById('roundNumber').textContent = String(player.wins + player.losses + 1).padStart(2, '0');
+      document.getElementById('roundMode').textContent = Net.mode === 'online' ? 'ONLINE DUEL' : 'CPU DUEL';
+      document.getElementById('healthValue').textContent = health;
+      document.getElementById('healthLabel').textContent = health;
+      document.getElementById('healthFill').style.width = `${Math.max(0, Math.min(100, player.health))}%`;
+      document.getElementById('shieldValue').textContent = shield;
+      document.getElementById('shieldFill').style.width = `${Math.max(0, Math.min(100, player.shield))}%`;
+      document.getElementById('hudWeapon').textContent = weaponLabel;
+      document.getElementById('weaponStatus').textContent = status;
+      document.getElementById('ammoCurrent').textContent = player.ammo;
+      document.getElementById('ammoReserve').textContent = player.reserve;
 
       const t = now();
-      document.getElementById('cd-q').textContent = player.cd.q > t ? Math.ceil((player.cd.q - t)/1000) + 's' : 'OK';
-      document.getElementById('cd-e').textContent = player.cd.e > t ? Math.ceil((player.cd.e - t)/1000) + 's' : 'OK';
-      document.getElementById('cd-c').textContent = player.cd.c > t ? Math.ceil((player.cd.c - t)/1000) + 's' : 'OK';
+      document.getElementById('cd-q').textContent = player.cd.q > t ? Math.ceil((player.cd.q - t)/1000) + 's' : 'READY';
+      document.getElementById('cd-e').textContent = player.cd.e > t ? Math.ceil((player.cd.e - t)/1000) + 's' : 'READY';
+      document.getElementById('cd-c').textContent = player.cd.c > t ? Math.ceil((player.cd.c - t)/1000) + 's' : 'READY';
       document.getElementById('cd-x').textContent = player.ultPoints >= 3 ? 'READY' : player.ultPoints + '/3';
+
+      const canUseAbilities = Net.mode !== 'training' && player.alive && player.roundActive;
+      updateTouchAbility('touchQ', player.cd.q, canUseAbilities, canUseAbilities ? 'READY' : 'WAIT', t);
+      updateTouchAbility('touchE', player.cd.e, canUseAbilities, canUseAbilities ? 'READY' : 'WAIT', t);
+      updateTouchAbility('touchC', player.cd.c, canUseAbilities, canUseAbilities ? 'READY' : 'WAIT', t);
+      updateTouchAbility('touchX', player.cd.x, canUseAbilities && player.ultPoints >= 3, canUseAbilities && player.ultPoints >= 3 ? 'READY' : canUseAbilities ? `${player.ultPoints}/3` : 'WAIT', t);
+
+      for (const [id, position] of [['radarPlayer', player.pos], ['radarRival', enemy.pos]]) {
+        const x = Math.max(8, Math.min(92, 50 + position.x * 3.3));
+        const y = Math.max(8, Math.min(92, 50 - position.z * 3.3));
+        const marker = document.getElementById(id);
+        marker.style.left = `${x}%`;
+        marker.style.top = `${y}%`;
+      }
     }
 
     // ============================================
