@@ -405,8 +405,8 @@ function openFpsPage(gameTitle,src){
   title.textContent=gameTitle;
   content.innerHTML=`<iframe class="fps-frame" src="${src}" allow="fullscreen; pointer-lock" allowfullscreen></iframe>`;
 }
-function openFps(){openFpsPage('1v1 FPS','1v1fps.html')}
-function openAimTraining(){openFpsPage('エイムトレーニング','1v1fps.html?mode=aim')}
+function openFps(){openFpsPage('1v1 FPS','games/1v1fps.html')}
+function openAimTraining(){openFpsPage('エイムトレーニング','games/1v1fps.html?mode=aim')}
 addEventListener('message',event=>{
   if(event.data?.type==='closeFps')closeGame();
 });

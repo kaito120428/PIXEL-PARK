@@ -5,8 +5,8 @@ const crypto = require('node:crypto');
 const { promisify } = require('node:util');
 const scrypt = promisify(crypto.scrypt);
 
-const pagePath = path.join(__dirname, '..', 'outputs', 'index.html');
-const outputDir = path.join(__dirname, '..', 'outputs');
+const outputDir = path.resolve(__dirname, '..');
+const pagePath = path.join(outputDir, 'index.html');
 const dbPath = path.join(__dirname, 'accounts.json');
 const sessions = new Map();
 if (!fs.existsSync(dbPath)) fs.writeFileSync(dbPath, JSON.stringify({ accounts: [] }, null, 2));
