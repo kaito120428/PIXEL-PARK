@@ -334,7 +334,7 @@
     function fpsRoomId(code){let h=2166136261;for(let i=0;i<code.length;i++){h^=code.charCodeAt(i);h=Math.imul(h,16777619)}return 'pixelpark-fps-'+(h>>>0).toString(36)}
     function attachFPSConnection(conn){
       Net.conn=conn;
-      conn.on('open',()=>{Net.ready=true;lobby.classList.add('hidden');document.body.classList.add('fps-playing');document.getElementById('fpsExit').classList.add('show');fpsStatus.textContent='接続完了';startRound();sendFPSState()});
+      conn.on('open',()=>{Net.ready=true;lobby.classList.add('hidden');document.body.classList.add('fps-playing');document.getElementById('fpsExit').classList.add('show');fpsStatus.textContent='接続完了';showTouchControls();startRound();sendFPSState()});
       conn.on('data',packet=>receiveFPSPacket(packet));
       conn.on('close',()=>{Net.ready=false;fpsStatus.textContent='相手が退出しました'});
     }
@@ -908,8 +908,6 @@
     });
 
     document.getElementById('fpsCpu').addEventListener('click',showTouchControls);
-    document.getElementById('fpsHost').addEventListener('click',()=>setTimeout(()=>{if(!lobby.classList.contains('hidden'))return;showTouchControls()},100));
-    document.getElementById('fpsJoin').addEventListener('click',()=>setTimeout(()=>{if(!lobby.classList.contains('hidden'))return;showTouchControls()},100));
     document.getElementById('fpsExit').addEventListener('click',()=>{
       resetFpsNet();
       resetTouchMove();
